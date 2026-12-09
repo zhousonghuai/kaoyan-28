@@ -59,8 +59,7 @@ h4.part{margin:20px 0 10px;font-size:15px;color:var(--accent2);border-left:3px s
 details.sol{margin:10px 0 0;border-top:1px dashed var(--line);padding-top:8px}
 details.sol>summary{cursor:pointer;font-size:13.5px;color:var(--accent);list-style:none}
 details.sol>summary::-webkit-details-marker{display:none}
-details.sol>summary::before{content:"▾ 解析 / 评分要点"}
-details.sol[open]>summary::before{content:"▴ 解析 / 评分要点"}
+details.sol>summary::before{content:"▾ "}
 .solbody{font-size:15px;line-height:1.85;margin-top:8px;color:var(--ink)}
 .solbody img{max-width:100%;height:auto;background:#fff;border-radius:8px;margin:8px 0}
 .solbody table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
@@ -93,3 +92,6 @@ details.sol[open]>summary::before{content:"▴ 解析 / 评分要点"}
 .kz-list .ans{background:var(--ok);color:#fff;border-radius:5px;padding:0 6px;font-size:11.5px;
   max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto}
 .kz-list .kz-k{color:var(--ink2);font-size:13.5px}
+
+.solans{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;flex-wrap:wrap}
+.solans .ans{background:var(--ok);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700}
