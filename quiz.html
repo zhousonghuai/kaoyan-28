@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>408 + 数学一 题库 · 28考研</title>
+<style>
+ :root{--ink:#1c1c1e;--ink2:#5a5a60;--line:#e6e6ea;--bg:#f7f7f9;--card:#fff;
+       --red:#b3271e;--green:#1f6f52;--blue:#1a4f8a;--amber:#8a5a00}
+ *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+ body{margin:0;background:var(--bg);color:var(--ink);
+   font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+   padding:0 0 90px}
+ .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+ header{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px 10px;position:sticky;top:0;z-index:30}
+ .hrow{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+ .hrow a.back{font-size:13px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+ h1{font-size:17px;margin:0;flex:1;text-align:center}
+ .hrow .cnt{font-size:12px;color:var(--ink2);white-space:nowrap}
+ .chips{max-width:720px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:none;font-size:13px;padding:5px 11px;border-radius:999px;background:#f1f1f4;
+   border:1px solid transparent;cursor:pointer;white-space:nowrap;color:var(--ink)}
+ .chip.on{background:var(--ink);color:#fff}
+ .chip.wrongbtn{color:var(--red);border-color:#f0c9c6;background:#fff7f6}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;margin:14px 0}
+ .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:8px}
+ .pill{background:#f1f1f4;border-radius:6px;padding:1px 7px}
+ .pill.src{background:#eaf1fb;color:var(--blue)}
+ .qtext{font-size:16.5px;line-height:1.75;margin:2px 0 14px;font-weight:500}
+ .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;
+   padding:11px 12px;margin:8px 0;cursor:pointer;background:#fff;transition:.12s}
+ .opt:active{transform:scale(.995)}
+ .opt .k{flex:none;width:22px;height:22px;border-radius:50%;background:#f1f1f4;color:var(--ink2);
+   font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600;margin-top:1px}
+ .opt .t{flex:1;font-size:15px}
+ .opt.right{border-color:#8fd0b4;background:#f2fbf7}
+ .opt.right .k{background:var(--green);color:#fff}
+ .opt.wrong{border-color:#eab3af;background:#fff6f5}
+ .opt.wrong .k{background:var(--red);color:#fff}
+ .opt.dim{opacity:.55}
+ .fb{margin-top:12px;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.75;display:none}
+ .fb.ok{display:block;background:#f2fbf7;border-left:3px solid var(--green)}
+ .fb.no{display:block;background:#fff6f5;border-left:3px solid var(--red)}
+ .fb b{display:block;margin-bottom:3px}
+ .row{display:flex;gap:10px;margin-top:14px}
+ .btn{flex:1;border:none;border-radius:10px;padding:11px;font-size:15px;font-weight:600;cursor:pointer;
+   background:var(--ink);color:#fff}
+ .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+ .btn:disabled{opacity:.35}
+ .stat{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+ .stat div{flex:1;min-width:80px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center}
+ .stat b{display:block;font-size:19px}
+ .stat span{font-size:11.5px;color:var(--ink2)}
+ .bar{height:7px;background:#ecedf1;border-radius:99px;overflow:hidden;margin-top:5px}
+ .bar i{display:block;height:100%;background:var(--green)}
+ .sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;display:none}
+ .sec h2{font-size:15px;margin:0 0 10px}
+ .wrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+ .wrow:last-child{border-bottom:none}
+ .wrow .wq{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .wrow .wgo{font-size:12px;color:var(--red);cursor:pointer;white-space:nowrap}
+ .empty{color:var(--ink2);font-size:14px;text-align:center;padding:18px 0}
+ .subjrow{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:8px 0}
+ .subjrow .nm{width:96px;flex:none;color:var(--ink2)}
+ .subjrow .bw{flex:1}
+ footer{text-align:center;color:var(--ink2);font-size:12px;margin:26px 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="back" href="index.html">← 首页</a>
+    <h1>408 + 数学一 题库</h1>
+    <span class="cnt" id="cnt">0/0</span>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<div class="wrap">
+  <div class="stat" id="stat"></div>
+
+  <div class="card" id="card">
+    <div class="meta">
+      <span class="pill" id="msub">—</span>
+      <span class="pill" id="mtag">—</span>
+      <span class="pill src" id="msrc" style="display:none"></span>
+    </div>
+    <div class="qtext" id="qtext">载入中…</div>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="row">
+      <button class="btn ghost" id="btnPrev">上一题</button>
+      <button class="btn" id="btnNext">下一题</button>
+    </div>
+  </div>
+
+  <div class="sec" id="secWrong">
+    <h2>错题本（点标题重做）</h2>
+    <div id="wrongList"></div>
+  </div>
+
+  <div class="sec" id="secStat">
+    <h2>分科正确率</h2>
+    <div id="subjStats"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn ghost" id="btnReset">清空全部记录</button>
+    </div>
+  </div>
+
+  <footer>题目按历年真题考法自编；标「真题同款·20XX」表示考法对应年份，非真题原文。记录保存在本机浏览器。</footer>
+</div>
+
+<script>
+const DATA = [
+{id:0,sub:'数据结构',q:'在长度为 n 的顺序表中，于第 i 个位置（1≤i≤n+1）插入一个元素，若插入位置等概率，则平均移动元素的次数为',o:['n','n/2','(n−1)/2','(n+1)/2'],a:1,e:'第 i 位插入需移动 n−i+1 个，对 n+1 个位置求和得 n(n+1)/2，除以 n+1 得 n/2。',tag:'顺序表·插入平均移动',src:'真题同款·2013/2016'},
+{id:1,sub:'数据结构',q:'元素 1、2、3、4 依次进栈（过程中允许出栈），可能得到的不同出栈序列共有',o:['8 个','14 个','16 个','24 个'],a:1,e:'合法出栈序列数为卡特兰数 C4 = 14，不是 4! = 24。',tag:'栈·卡特兰数',src:''},
+{id:2,sub:'数据结构',q:'循环队列采用「牺牲一个存储单元」区分队空队满，队列容量为 MaxSize，则队满的条件是',o:['front == rear','(rear+1)%MaxSize == front','rear+1 == front','(front+1)%MaxSize == rear'],a:1,e:'rear 再前进一步就撞上 front 即视为满；front==rear 是队空。注意必须取模，否则在环绕位置不成立。',tag:'队列·判满条件',src:'真题同款·2014'},
+{id:3,sub:'数据结构',q:'循环队列中 front 指向队头元素、rear 指向队尾元素的下一个位置，队列中元素个数为',o:['rear−front','(rear−front+MaxSize)%MaxSize','rear−front+1','MaxSize−(rear−front)'],a:1,e:'取模环绕下直接相减可能为负，必须加 MaxSize 再取模。',tag:'队列·长度公式',src:''},
+{id:4,sub:'数据结构',q:'一棵二叉树的度为 2 的结点有 10 个，度为 1 的结点有 3 个，则叶子结点数为',o:['11','12','13','14'],a:0,e:'任意二叉树恒有 n0 = n2 + 1 = 10 + 1 = 11，与 n1 无关。',tag:'二叉树·n0=n2+1',src:'真题同款·2011'},
+{id:5,sub:'数据结构',q:'一棵完全二叉树共有 1001 个结点，则其中叶子结点的个数为',o:['250','500','501','502'],a:2,e:'n=1001 为奇数，完全二叉树度为 1 的结点为 0 个；由 n0=n2+1 与 n0+n2=1001 解得 n2=500、n0=501。',tag:'完全二叉树·结点数',src:'真题同款·2012'},
+{id:6,sub:'数据结构',q:'高度为 5 的完全二叉树最少有（　）个结点',o:['15','16','17','31'],a:1,e:'前 4 层必须排满共 2^4−1=15 个，第 5 层至少 1 个，故最少 16 个；31 是满二叉树的最多值。',tag:'完全二叉树·高度',src:''},
+{id:7,sub:'数据结构',q:'某二叉树先序遍历为 ABDEC，中序遍历为 DBEAC，则其后序遍历为',o:['DEBCA','DEBAC','EDBCA','DBECA'],a:0,e:'根为 A；中序 A 左侧 DBE 为左子树、右侧 C 为右子树。左子树根 B、左 D 右 E，故后序 D E B，再 C，再 A。',tag:'二叉树·遍历还原',src:'真题同款·2015'},
+{id:8,sub:'数据结构',q:'对权值集合 {2, 3, 4, 7} 构造哈夫曼树，其带权路径长度 WPL 为',o:['30','35','40','46'],a:0,e:'合并 2+3=5，再 4+5=9，再 7+9=16。WPL 用每次新根权累加：5+9+16=30；用叶子核算 2×3+3×3+4×2+7×1=30。',tag:'哈夫曼树·WPL',src:''},
+{id:9,sub:'数据结构',q:'将一棵树按「左孩子右兄弟」转换为二叉树后，该二叉树根结点的',o:['左子树一定为空','右子树一定为空','左右子树都为空','右子树一定非空'],a:1,e:'左指针连第一个孩子，右指针连兄弟；树根没有兄弟，故右子树为空。若是森林，第二棵起才沿右链挂上。',tag:'树·转换',src:''},
+{id:10,sub:'数据结构',q:'用 Prim 算法求含 n 个顶点稠密图的最小生成树，其时间复杂度为',o:['O(n)','O(n²)','O(e log e)','O(n log n)'],a:1,e:'Prim 维护各顶点到树的最短距离，与边数无关，O(n²) 适合稠密图；O(e log e) 是 Kruskal。',tag:'最小生成树·Prim',src:'真题同款·2017'},
+{id:11,sub:'数据结构',q:'下列最短路径算法中，不能正确处理带负权边的是',o:['Dijkstra 算法','Floyd 算法','Bellman-Ford 算法','SPFA 算法'],a:0,e:'Dijkstra 是贪心，一旦顶点进入 S 集就确定最短距离，负权边可能让已确定的距离变更小，故失效。',tag:'最短路径·算法适用',src:''},
+{id:12,sub:'数据结构',q:'对有向图进行拓扑排序，若排序过程中始终存在入度非零的顶点，则说明该图',o:['存在回路','是强连通图','是稀疏图','存在孤立顶点'],a:0,e:'拓扑排序能输出全部顶点当且仅当图无环；卡住说明剩余顶点互相依赖，即存在回路。',tag:'拓扑排序·判环',src:''},
+{id:13,sub:'数据结构',q:'无向图中有 e 条边，则所有顶点的度数之和为',o:['e','2e','e/2','n+e'],a:1,e:'每条边给两个端点各贡献 1 度，故度之和 = 2e。有向图中则是入度之和 = 出度之和 = e。',tag:'图·度与边',src:''},
+{id:14,sub:'数据结构',q:'用邻接表存储含 n 个顶点、e 条边的无向图，其空间复杂度为',o:['O(n)','O(e)','O(n+e)','O(n²)'],a:2,e:'顶点表 n 项加边结点 2e 个，统一记 O(n+e)；邻接矩阵才是 O(n²)。',tag:'图·存储结构',src:''},
+{id:15,sub:'数据结构',q:'模式串 T = "ababa"（下标从 1 起），其 next 数组为',o:['0,1,1,2,3','0,1,2,3,4','0,1,1,1,2','0,1,2,1,2'],a:0,e:'next[j] 由前 j−1 个字符的最长相等真前后缀长度加 1 决定：next[1]=0，第 2 位无前缀为 1，第 3 位 1，第 4 位前 "aba" 有 a=a 得 2，第 5 位前 "abab" 有 ab=ab 得 3。',tag:'串·KMP next 数组',src:'真题同款·2014'},
+{id:16,sub:'数据结构',q:'图的广度优先搜索遍历需要借助的辅助数据结构是',o:['栈','队列','优先队列','散列表'],a:1,e:'BFS 逐层扩展，先访问的先扩展其邻接点，符合先进先出，用队列；DFS 用栈（或递归）。',tag:'图·遍历',src:''},
+{id:17,sub:'数据结构',q:'对长度为 11 的有序表进行折半查找，最多需要比较的次数为',o:['3','4','5','6'],a:1,e:'判定树高度为 ⌈log2(11+1)⌉ = 4，故最多比较 4 次。',tag:'查找·折半查找',src:'真题同款·2010'},
+{id:18,sub:'数据结构',q:'散列表的装填因子 α 定义为',o:['表中已存记录数 / 散列表长度','散列表长度 / 已存记录数','冲突次数 / 查找次数','关键字个数 / 冲突次数'],a:0,e:'α = n/m，n 为已存记录数、m 为表长。α 越大冲突越多，查找效率越低。',tag:'查找·散列表',src:''},
+{id:19,sub:'数据结构',q:'下列排序算法中，属于不稳定排序的是',o:['直接插入排序','冒泡排序','快速排序','归并排序'],a:2,e:'不稳定的是：快速排序、堆排序、希尔排序、直接选择排序。稳定的有：插入、冒泡、归并、基数。',tag:'排序·稳定性',src:'真题同款·2018'},
+{id:20,sub:'数据结构',q:'快速排序在下列哪种情况下时间复杂度最坏，退化为 O(n²)',o:['待排序列基本有序或基本逆序','待排序列完全随机','待排序列元素全部相同且用三数取中','待排序列长度很小'],a:0,e:'基本有序时每次划分极不均衡，一侧为空，递归深度达 n，比较次数约 n²/2。',tag:'排序·快排最坏情形',src:''},
+{id:21,sub:'数据结构',q:'归并排序的辅助空间复杂度为',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:2,e:'归并需要与原数组等长的辅助数组存放合并结果，空间 O(n)；时间稳定 O(n log n)。',tag:'排序·归并空间',src:''},
+{id:22,sub:'数据结构',q:'下列程序段的时间复杂度是：for(i=1; i<=n; i=i*2) x++;',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:1,e:'i 依次取 1,2,4,…,2^k，由 2^k ≤ n 得执行次数约 log2 n + 1，取阶为 O(log n)。',tag:'复杂度分析',src:'真题同款·2019'},
+{id:23,sub:'数据结构',q:'在 AOE 网中，某活动的最早开始时间取决于',o:['从源点到该活动起点的最长路径长度','从源点到该活动起点的最短路径长度','该活动的持续时间','从该活动到汇点的路径长度'],a:0,e:'AOE 网中顶点的最早发生时间 = 从源点到它的最长路径长度，因为必须等所有前驱活动完成。',tag:'图·关键路径',src:''},
+{id:24,sub:'计算机组成原理',q:'冯·诺依曼计算机体系结构最核心的思想是',o:['采用二进制表示数据','存储程序并按地址顺序执行','以运算器为中心','使用集成电路'],a:1,e:'「存储程序」是核心：程序与数据同等地位预先存入存储器，计算机自动顺序取指执行。以运算器为中心是早期特征，现代已转为以存储器为中心。',tag:'计组·冯诺依曼思想',src:'真题同款·2009'},
+{id:25,sub:'计算机组成原理',q:'下列计算机中，不是存储程序结构的是',o:['EDVAC','ENIAC','IAS 机','现代 PC'],a:1,e:'ENIAC（1946）靠接线板编程，没有存储程序思想；第一台采用存储程序的是 EDVAC。',tag:'计组·计算机发展史',src:''},
+{id:26,sub:'计算机组成原理',q:'某 CPU 主频 2 GHz，平均 CPI 为 4，则其 MIPS 值为',o:['250','500','1000','2000'],a:1,e:'MIPS = f(MHz)/CPI = 2000/4 = 500。若主频以 GHz 计，则 MIPS = 1000×f(GHz)/CPI。',tag:'计组·性能指标计算',src:'真题同款·2012'},
+{id:27,sub:'计算机组成原理',q:'某程序 60% 的执行时间可被优化到原来的 1/4，其余部分不变，则整体加速比约为',o:['1.54','1.82','2.20','2.50'],a:1,e:'Amdahl 定律 S = 1/[(1−p)+p/k] = 1/(0.4+0.15) = 1/0.55 ≈ 1.82。',tag:'计组·Amdahl 定律',src:'真题同款·2015'},
+{id:28,sub:'计算机组成原理',q:'8 位补码定点整数能表示的数值范围是',o:['−127 ~ +127','−128 ~ +127','−128 ~ +128','−255 ~ +255'],a:1,e:'补码比原码多一个最小负数：−2^n ~ 2^n−1，n=7 时为 −128 ~ +127；原码才是 −127 ~ +127。',tag:'计组·补码范围',src:''},
+{id:29,sub:'计算机组成原理',q:'移码与补码的关系是',o:['符号位取反，数值位不变','符号位不变，数值位取反','整体取反','两者完全相同'],a:0,e:'移码 = 补码符号位取反。正是因为符号位取反，移码可以按无符号数直接比较大小，适合做浮点数的阶码。',tag:'计组·移码',src:''},
+{id:30,sub:'计算机组成原理',q:'采用双符号位（变形补码）判断溢出，当结果的两个符号位为 01 时表示',o:['正溢出','负溢出','结果正确为正','结果正确为负'],a:0,e:'双符号位 00 正、11 负均不溢出；01 正溢（超出最大正数），10 负溢。',tag:'计组·溢出判断',src:'真题同款·2013'},
+{id:31,sub:'计算机组成原理',q:'IEEE 754 单精度浮点数中，数值 1.0 的 32 位机器数用十六进制表示为',o:['3F800000H','3F000000H','40000000H','BF800000H'],a:0,e:'1.0 为正数 S=0；1.0 = 1.0×2^0，E = 0+127 = 127 = 0111 1111，尾数 23 位全 0，拼起来即 3F800000H。',tag:'计组·IEEE754',src:''},
+{id:32,sub:'计算机组成原理',q:'IEEE 754 单精度格式中，阶码字段的偏置值为',o:['64','127','128','1023'],a:1,e:'单精度 8 位阶码偏置 127，双精度 11 位阶码偏置 1023。真值阶 e = E − 127。',tag:'计组·IEEE754 偏置',src:''},
+{id:33,sub:'计算机组成原理',q:'32 位整数 0x12345678 存放在 1000H 起的单元中，若采用大端序，则 1000H 单元的内容为',o:['12H','34H','56H','78H'],a:0,e:'大端序把最高位字节放在最低地址，故 1000H 存 12H、1001H 存 34H……；小端序正好相反，1000H 为 78H。',tag:'计组·字节序',src:''},
+{id:34,sub:'计算机组成原理',q:'Cache 命中率为 h，Cache 访问时间 tc，主存访问时间 tm（不考虑缺失开销），则平均访问时间为',o:['h·tc + (1−h)·tm','h·tc + (1−h)(tc+tm)','tc + (1−h)·tm','h·tm + (1−h)·tc'],a:2,e:'命中时只花 tc；缺失时先查 Cache 再访主存，共 tc+tm。合并得 tc + (1−h)·tm。',tag:'计组·Cache 平均访问时间',src:'真题同款·2016'},
+{id:35,sub:'计算机组成原理',q:'直接映射 Cache 的主要缺点是',o:['硬件实现复杂','冲突率高，多个主存块争用同一行','命中率无法计算','需要额外存储比较器'],a:1,e:'映射关系固定（i = j mod m），主存中相距为 Cache 容量的块会争用同一行互相替换，冲突率高于全相联和组相联。',tag:'计组·Cache 映射',src:''},
+{id:36,sub:'计算机组成原理',q:'与写直达法相比，Cache 写回法必须额外维护的标志位是',o:['有效位','脏位（修改位）','访问位','保护位'],a:1,e:'写回法只在替换时才写回主存，需要脏位标记该行是否被修改过；写直达法每次同时写主存，无需脏位。',tag:'计组·Cache 写策略',src:''},
+{id:37,sub:'计算机组成原理',q:'设置虚拟存储器的目的是',o:['提高 Cache 命中率','解决主存容量不足，扩大程序员可用的逻辑地址空间','提高主频','减少指令条数'],a:1,e:'虚拟存储器把主存与外存统一编址，让程序看到的地址空间远大于实际主存；主要靠局部性原理支撑。',tag:'计组·虚拟存储器',src:''},
+{id:38,sub:'计算机组成原理',q:'多体交叉存储器的主要作用是',o:['扩大存储容量','提高存储器的带宽','降低功耗','提高可靠性'],a:1,e:'多模块并行工作，连续地址分布到不同模块，可在一个存储周期内并行读出多个字，从而提高数据传输率。',tag:'计组·多模块交叉',src:''},
+{id:39,sub:'计算机组成原理',q:'操作数直接包含在指令中的寻址方式是',o:['立即寻址','直接寻址','寄存器间接寻址','相对寻址'],a:0,e:'立即寻址的操作数就是指令中的字段，取操作数不需访存，速度最快，但数值范围受字段长度限制。',tag:'计组·寻址方式',src:''},
+{id:40,sub:'计算机组成原理',q:'采用寄存器间接寻址取一个操作数，需要访问主存的次数为',o:['0 次','1 次','2 次','3 次'],a:1,e:'寄存器中存放的是操作数的地址，需再访存一次取出操作数本身。若寄存器直接存放操作数（寄存器寻址）则为 0 次。',tag:'计组·访存次数',src:'真题同款·2017'},
+{id:41,sub:'计算机组成原理',q:'某主存有 20 根地址线，按字节编址，则其最大容量为',o:['1 MB','2 MB','4 MB','8 MB'],a:0,e:'地址线 20 根 → 2^20 = 1M 个单元；按字节编址即 1 MB。',tag:'计组·主存容量',src:''},
+{id:42,sub:'计算机组成原理',q:'五段流水线中，连续执行 n 条指令所需时钟周期数（不考虑冲突）为',o:['5n','n+4','5+n−1','n/5'],a:1,e:'第一条指令需 5 个周期，其后每周期完成一条，共 5+(n−1) = n+4 个周期。流水线装满后吞吐率接近每周期一条。',tag:'计组·流水线',src:'真题同款·2014'},
+{id:43,sub:'计算机组成原理',q:'总线宽度 32 位、总线时钟频率 100 MHz，每个总线周期传送一次数据且占 1 个时钟，则总线带宽为',o:['100 MB/s','200 MB/s','400 MB/s','800 MB/s'],a:2,e:'每次传 32 位 = 4 B，每秒 100M 次，故 4 × 100 = 400 MB/s。',tag:'计组·总线带宽',src:''},
+{id:44,sub:'计算机组成原理',q:'DMA 方式与中断方式相比，最主要的优点是',o:['不需要 CPU 参与即可完成数据块传送','可以处理异常事件','优先级更高','不需要总线'],a:0,e:'DMA 由 DMA 控制器接管总线直接在主存与外设之间传送数据块，CPU 只在传送开始和结束时介入，适合高速块设备。',tag:'计组·DMA',src:''},
+{id:45,sub:'计算机组成原理',q:'中断向量表中存放的是',o:['中断服务程序的入口地址','中断请求信号','中断的优先级','中断返回地址'],a:0,e:'中断向量即中断服务程序入口地址，CPU 按中断类型号查表得到入口地址，实现向量中断。',tag:'计组·中断',src:''},
+{id:46,sub:'计算机组成原理',q:'磁盘的平均存取时间由三部分组成，不包括',o:['寻道时间','旋转延迟时间','数据传输时间','指令译码时间'],a:3,e:'磁盘存取时间 = 寻道 + 旋转延迟（半周）+ 传输时间；指令译码属于 CPU 内部操作。',tag:'计组·磁盘性能',src:''},
+{id:47,sub:'计算机组成原理',q:'指令系统中采用变长操作码（扩展操作码）的主要目的是',o:['简化硬件译码','在有限指令字长内表示更多的指令','缩短指令执行时间','便于流水线'],a:1,e:'操作码位数随地址码个数变化，地址码少则操作码可加长，用较短编码表示常用指令，从而在同样字长下容纳更多指令；代价是译码变复杂。',tag:'计组·指令格式设计',src:'真题同款·2018'},
+{id:48,sub:'操作系统',q:'在进程状态转换中，下列哪种转换是不可能发生的',o:['就绪 → 运行','运行 → 就绪','阻塞 → 运行','运行 → 阻塞'],a:2,e:'阻塞的进程必须先在事件发生后转为就绪，再由调度程序选中才能运行，不能从阻塞直接进入运行态。',tag:'OS·进程状态',src:'真题同款·2012'},
+{id:49,sub:'操作系统',q:'进程从运行态转为阻塞态的原因通常是',o:['时间片用完','进程自己请求的资源未就绪（如等待 I/O）','被更高优先级进程抢占','进程执行结束'],a:1,e:'运行 → 阻塞是进程主动行为（请求 I/O、申请资源失败）；运行 → 就绪才是被动剥夺。',tag:'OS·进程状态',src:''},
+{id:50,sub:'操作系统',q:'下列内容中，不属于进程控制块 PCB 的是',o:['进程标识符与状态','程序计数器与寄存器内容','进程的程序代码','资源清单与优先级'],a:2,e:'PCB 存放控制信息（标识、状态、现场、资源、优先级等），程序代码存放在程序段中，不在 PCB 里。',tag:'OS·PCB',src:''},
+{id:51,sub:'操作系统',q:'同一进程的多个线程之间，不共享的资源是',o:['代码段','数据段与打开的文件','进程的地址空间','各线程的栈和寄存器'],a:3,e:'线程共享地址空间、代码段、数据段和已打开文件；每个线程有自己的栈、寄存器和程序计数器。',tag:'OS·线程',src:''},
+{id:52,sub:'操作系统',q:'短作业优先（SJF）调度算法的主要缺点是',o:['平均等待时间最长','可能导致长作业饥饿','实现最复杂','不利于短作业'],a:1,e:'SJF 平均等待时间最短，但持续到来短作业会使长作业长期得不到调度，即饥饿现象。',tag:'OS·调度算法',src:'真题同款·2015'},
+{id:53,sub:'操作系统',q:'银行家算法属于死锁处理策略中的',o:['死锁预防','死锁避免','死锁检测','死锁解除'],a:1,e:'银行家算法在每次分配前判断是否进入不安全状态，属于动态的「避免」，不是静态的预防。',tag:'OS·死锁策略',src:''},
+{id:54,sub:'操作系统',q:'产生死锁的四个必要条件不包括',o:['互斥条件','请求并保持条件','不可剥夺条件','资源可共享条件'],a:3,e:'四个条件是：互斥、请求并保持、不可剥夺、循环等待。死锁的起因恰恰是资源不能同时共享。',tag:'OS·死锁条件',src:''},
+{id:55,sub:'操作系统',q:'用于实现临界区互斥的信号量，其初值一般设为',o:['0','1','n（n 为进程数）','−1'],a:1,e:'互斥信号量初值为 1，表示同一时刻只有一个进程可进入临界区；同步信号量的初值常为 0。',tag:'OS·信号量',src:'真题同款·2013'},
+{id:56,sub:'操作系统',q:'进程调度中，若系统采用 LRU 页面置换算法，其依据的原理是',o:['最近最久未使用的页面最可能不再使用','最先进入内存的页面先淘汰','使用次数最少的页面先淘汰','随机淘汰'],a:0,e:'LRU 依据程序的局部性，认为最近一段时间没用过的页面在将来也不太可能被用到。',tag:'OS·页面置换',src:''},
+{id:57,sub:'操作系统',q:'某分页系统页面大小为 4 KB，逻辑地址为 32 位，则页内偏移量占的位数为',o:['10 位','12 位','20 位','22 位'],a:1,e:'页大小 4 KB = 2^12，故页内偏移 12 位，页号占 32−12 = 20 位。',tag:'OS·分页地址转换',src:''},
+{id:58,sub:'操作系统',q:'与分页相比，分段存储管理的特点是',o:['没有外部碎片','便于实现信息共享和保护','地址空间是一维的','必须一次装入全部'],a:1,e:'段是按逻辑意义划分的，长度可变，便于共享与保护（可设读/写/执行权限）；代价是会产生外部碎片。',tag:'OS·分段与分页',src:''},
+{id:59,sub:'操作系统',q:'采用多级页表的主要目的是',o:['加快地址转换速度','减少页表本身占用的主存空间','增大页的大小','消除缺页中断'],a:1,e:'单级页表必须连续存放且覆盖整个逻辑空间，占用过大；多级页表只保留用到的部分，节省内存。代价是访存次数增加。',tag:'OS·多级页表',src:''},
+{id:60,sub:'操作系统',q:'引入快表（TLB）后，可以有效减少',o:['缺页次数','访问主存的次数','页面大小','进程数'],a:1,e:'TLB 缓存页表项，命中时无需再访存查页表，把逻辑地址到物理地址的转换从两次访存降为一次。',tag:'OS·TLB',src:''},
+{id:61,sub:'操作系统',q:'虚拟存储器能够实现的根本依据是',o:['程序的局部性原理','内存足够大','CPU 速度足够快','外存容量足够大'],a:0,e:'程序在一段时间内只访问局部区域，因此可只装入部分页面就运行，其余按需调入。',tag:'OS·虚拟内存',src:''},
+{id:62,sub:'操作系统',q:'UNIX 文件系统中，索引结点（inode）中不包含',o:['文件的物理地址索引','文件的大小与权限','文件名','文件的链接数'],a:2,e:'inode 存文件元数据与数据块索引，文件名存放在目录项中，目录项通过 inode 号指向 inode。',tag:'OS·索引结点',src:'真题同款·2011'},
+{id:63,sub:'操作系统',q:'采用隐式链接分配的文件，其主要缺点是',o:['不支持随机访问，且指针占用空间','产生大量外部碎片','不能增长文件长度','索引表过大'],a:0,e:'隐式链接把下一块指针存在当前块中，只能顺序从头找，随机访问某块需遍历链；同时指针占用块内空间。',tag:'OS·文件分配',src:''},
+{id:64,sub:'操作系统',q:'磁盘调度算法中，「电梯算法」指的是',o:['FCFS','SSTF','SCAN','随机调度'],a:2,e:'SCAN 沿一个方向服务到底再反向，像电梯上下运行，兼顾了公平性与寻道效率。',tag:'OS·磁盘调度',src:''},
+{id:65,sub:'操作系统',q:'用户程序中使用系统调用时，CPU 的运行状态变化是',o:['核心态 → 用户态','用户态 → 核心态 → 用户态','始终处于用户态','始终处于核心态'],a:1,e:'系统调用通过陷入（trap）指令由用户态切换到核心态执行内核服务，返回时再切回用户态。',tag:'OS·系统调用',src:''},
+{id:66,sub:'计算机网络',q:'计算机网络采用分层结构的主要目的是',o:['提高传输速率','降低协议设计的复杂度并便于各层独立演进','减少报文长度','增加安全性'],a:1,e:'分层把复杂问题分解，各层只关心本层功能并通过接口使用下层服务，某一层的实现变化不影响其他层。',tag:'网络·体系结构',src:''},
+{id:67,sub:'计算机网络',q:'某信道带宽 3 kHz、信噪比为 30 dB，按香农公式其极限数据率约为',o:['3 kb/s','6 kb/s','30 kb/s','300 kb/s'],a:2,e:'30 dB 即 S/N = 1000，C = W·log2(1+S/N) = 3000×log2(1001) ≈ 3000×9.97 ≈ 30 kb/s。',tag:'网络·香农定理',src:'真题同款·2016'},
+{id:68,sub:'计算机网络',q:'奈奎斯特准则给出的是',o:['有噪声信道的极限数据率','理想无噪声信道的极限数据率','信道的传播时延','误码率'],a:1,e:'奈氏准则 C = 2W·log2V，适用于理想低通信道；香农公式才考虑噪声。',tag:'网络·奈氏准则',src:''},
+{id:69,sub:'计算机网络',q:'以太网规定最小帧长为 64 字节，其主要目的是',o:['提高传输效率','保证发送方在发送过程中能检测到冲突','便于差错校验','统一帧格式'],a:1,e:'最小帧长保证帧的发送时间不小于最远两站的往返传播时延，否则发送完毕后冲突信号还没回来，CSMA/CD 就检测不到。',tag:'网络·CSMA/CD',src:'真题同款·2014'},
+{id:70,sub:'计算机网络',q:'用交换机连接的多台主机组成的局域网，其',o:['冲突域和广播域都被分割','冲突域被分割，广播域未分割','都不被分割','广播域被分割，冲突域未分割'],a:1,e:'交换机每个端口是独立冲突域，但广播帧仍会转发到所有端口，故广播域不分割；要分割广播域需用路由器或 VLAN。',tag:'网络·交换机',src:''},
+{id:71,sub:'计算机网络',q:'某网络使用子网掩码 255.255.255.192，则每个子网中可分配的主机地址数为',o:['30','62','64','126'],a:1,e:'掩码末字节 192 = 1100 0000，主机位 6 位，共 2^6 = 64 个地址，去掉全 0 网络地址与全 1 广播地址，可用 62 个。',tag:'网络·子网划分',src:'真题同款·2013'},
+{id:72,sub:'计算机网络',q:'将 192.168.1.0/24 与 192.168.2.0/24 两条路由聚合，结果应为',o:['192.168.0.0/22','192.168.1.0/23','192.168.2.0/23','192.168.0.0/21'],a:0,e:'1 与 2 的二进制前 6 位相同（00000001、00000010 → 共同前缀只有前 22 位），故聚合为 192.168.0.0/22。',tag:'网络·CIDR 聚合',src:''},
+{id:73,sub:'计算机网络',q:'ARP 协议的作用是',o:['把域名解析为 IP 地址','把 IP 地址解析为 MAC 地址','把 MAC 地址解析为 IP 地址','分配 IP 地址'],a:1,e:'ARP 在局域网内广播查询「谁是这个 IP」，由对应主机回复自己的 MAC 地址；域名解析是 DNS，IP 分配是 DHCP。',tag:'网络·ARP',src:'真题同款·2012'},
+{id:74,sub:'计算机网络',q:'TCP 三次握手中，服务器收到 SYN 后发出的第二个报文段的标志位为',o:['SYN=1, ACK=0','SYN=1, ACK=1','SYN=0, ACK=1','FIN=1, ACK=1'],a:1,e:'第二个报文段同时完成「确认客户端」与「请求建立服务器到客户端的连接」，故 SYN 与 ACK 都置 1。',tag:'网络·TCP 连接管理',src:''},
+{id:75,sub:'计算机网络',q:'TCP 慢开始阶段，拥塞窗口 cwnd 的变化规律是',o:['每轮加倍（指数增长）','每轮加 1（线性增长）','保持不变','每轮减半'],a:0,e:'慢开始阶段每收到一个确认 cwnd 加 1，每经过一个 RTT 翻倍，即指数增长；达到门限后转入拥塞避免，改为线性增长。',tag:'网络·拥塞控制',src:'真题同款·2017'},
+{id:76,sub:'计算机网络',q:'TCP 流量控制所依据的窗口是',o:['拥塞窗口','接收窗口 rwnd','发送窗口 = min(拥塞窗口, 接收窗口)','固定窗口'],a:1,e:'流量控制由接收方通告的接收窗口决定，防止发送过快淹没接收方；拥塞控制则看网络状况。实际发送窗口取两者较小值。',tag:'网络·流量控制',src:''},
+{id:77,sub:'计算机网络',q:'与 TCP 相比，UDP 的特点是',o:['面向连接、可靠传输','无连接、不可靠、首部开销小','有流量控制','有拥塞控制'],a:1,e:'UDP 只提供复用分用与差错检测，不保证可靠、不重传、无拥塞与流量控制，首部仅 8 字节，适合实时应用。',tag:'网络·UDP',src:''},
+{id:78,sub:'计算机网络',q:'DNS 查询默认使用的传输层协议与端口是',o:['TCP，80','UDP，53','TCP，53','UDP，67'],a:1,e:'DNS 常规查询用 UDP 53 端口；区域传送和响应报文过长时才改用 TCP 53。',tag:'网络·DNS',src:''},
+{id:79,sub:'计算机网络',q:'HTTP 响应状态码 404 表示',o:['服务器内部错误','请求的资源不存在','请求成功','永久重定向'],a:1,e:'4xx 为客户端错误，404 Not Found 指资源不存在；5xx 才是服务器错误，200 成功，301/302 为重定向。',tag:'网络·HTTP',src:''},
+{id:80,sub:'数学一',q:'lim(x→0) sin3x / x 的值为',o:['0','1','3','不存在'],a:2,e:'sin3x ~ 3x（x→0），故极限为 3。等价无穷小代换在乘除因子中可直接用。',tag:'高数·等价无穷小',src:''},
+{id:81,sub:'数学一',q:'lim(x→0) (1−cos x)/x² 的值为',o:['0','1/2','1','2'],a:1,e:'1−cos x ~ x²/2，故极限为 1/2。',tag:'高数·等价无穷小',src:''},
+{id:82,sub:'数学一',q:'lim(n→∞) (1+1/n)^n 的值为',o:['1','e','e²','∞'],a:1,e:'这是第二个重要极限的标准形式，值为 e。1^∞ 型极限的推广结论为 e^{lim v(u−1)}。',tag:'高数·重要极限',src:''},
+{id:83,sub:'数学一',q:'函数 f(x) = x³ − 3x 的极值点为',o:['x = 0','x = ±1','x = ±√3','无极值点'],a:1,e:'f\'(x) = 3x² − 3 = 0 得 x = ±1；f\'\'(1) = 6 > 0 为极小值点，f\'\'(−1) = −6 < 0 为极大值点。',tag:'高数·极值',src:''},
+{id:84,sub:'数学一',q:'函数 f(x) = |x| 在 x = 0 处',o:['连续且可导','连续但不可导','不连续但可导','既连续又不可导'],a:1,e:'左右极限都等于 0 故连续；但左导数 −1、右导数 1，不相等，故不可导。',tag:'高数·可导与连续',src:''},
+{id:85,sub:'数学一',q:'罗尔定理成立的条件不包括',o:['f 在闭区间 [a,b] 上连续','f 在开区间 (a,b) 内可导','f(a) = f(b)','f 在 [a,b] 上单调'],a:3,e:'罗尔定理要求连续、可导、端点函数值相等，结论是存在 ξ 使 f\'(ξ)=0；单调性不是条件，反而与结论相悖。',tag:'高数·中值定理',src:''},
+{id:86,sub:'数学一',q:'∫ x·e^x dx 的结果为',o:['x·e^x − e^x + C','x·e^x + e^x + C','(x+1)e^x + C','x²e^x/2 + C'],a:0,e:'分部积分：∫x e^x dx = x e^x − ∫e^x dx = x e^x − e^x + C = (x−1)e^x + C。',tag:'高数·分部积分',src:''},
+{id:87,sub:'数学一',q:'∫(0→1) x² dx 的值为',o:['1/2','1/3','1/4','1'],a:1,e:'原函数为 x³/3，代入上下限得 1/3 − 0 = 1/3。',tag:'高数·定积分',src:''},
+{id:88,sub:'数学一',q:'反常积分 ∫(1→+∞) 1/x² dx 的值为',o:['发散','1/2','1','2'],a:2,e:'原函数 −1/x，取 x→+∞ 极限为 0，减去 x=1 处的 −1，得 1。p 积分 ∫1^∞ 1/x^p 当 p>1 收敛。',tag:'高数·反常积分',src:''},
+{id:89,sub:'数学一',q:'设区域 D 为 x²+y² ≤ 4，则二重积分 ∬_D 1 dσ 的值为',o:['2π','4π','8π','16π'],a:1,e:'被积函数为 1 时，二重积分即区域面积。半径 2 的圆面积为 πr² = 4π。',tag:'高数·二重积分',src:''},
+{id:90,sub:'数学一',q:'级数 Σ(n=1→∞) 1/n² 的敛散性为',o:['发散','条件收敛','绝对收敛','无法判断'],a:2,e:'这是 p 级数，p = 2 > 1，故收敛；各项为正，收敛即绝对收敛。',tag:'高数·级数敛散性',src:''},
+{id:91,sub:'数学一',q:'幂级数 Σ(n=1→∞) x^n / n 的收敛半径为',o:['0','1','2','∞'],a:1,e:'系数 a_n = 1/n，lim|a_n/a_{n+1}| = lim (n+1)/n = 1，故 R = 1；端点 x=±1 需单独判断。',tag:'高数·幂级数',src:''},
+{id:92,sub:'数学一',q:'微分方程 y\' = y 的通解为',o:['y = C','y = Cx','y = C·e^x','y = ln x + C'],a:2,e:'分离变量 dy/y = dx，积分得 ln|y| = x + C₁，即 y = C e^x。',tag:'高数·一阶微分方程',src:''},
+{id:93,sub:'数学一',q:'设 z = x²y，则 ∂z/∂x 等于',o:['2xy','x²','2x','xy'],a:0,e:'对 x 求偏导时把 y 视为常数，得 2xy。',tag:'高数·偏导数',src:''},
+{id:94,sub:'数学一',q:'函数在某点可微的充分必要条件是',o:['偏导数存在','偏导数存在且连续','全增量可表示为线性主部加高阶无穷小','连续'],a:2,e:'偏导存在不一定可微，连续也不一定可微；可微的定义就是 Δz = AΔx + BΔy + o(ρ)。',tag:'高数·全微分',src:''},
+{id:95,sub:'数学一',q:'函数 u = f(x,y,z) 在某点的梯度方向是',o:['函数值下降最快的方向','函数值增长最快的方向','等值线的切线方向','与坐标轴平行的方向'],a:1,e:'梯度是方向导数取最大值的方向，其模为最大方向导数值；负梯度方向才是下降最快方向。',tag:'高数·梯度',src:''},
+{id:96,sub:'数学一',q:'使用格林公式 ∮_L Pdx+Qdy = ∬_D (∂Q/∂x − ∂P/∂y)dxdy 时，不要求的是',o:['L 为分段光滑闭曲线','L 取正向（逆时针）','P、Q 在 D 上有一阶连续偏导','L 必须是圆'],a:3,e:'格林公式只要求曲线闭、分段光滑、取正向且函数偏导连续，曲线形状任意。',tag:'高数·格林公式',src:''},
+{id:97,sub:'数学一',q:'曲线 y = f(x) 在 [a,b] 上绕 x 轴旋转所得旋转体体积为',o:['π∫(a→b) f(x) dx','π∫(a→b) f²(x) dx','2π∫(a→b) f(x) dx','∫(a→b) f²(x) dx'],a:1,e:'微元是半径 f(x)、厚 dx 的圆盘，体积微元 πf²(x)dx，故积分为 π∫f²dx。',tag:'高数·旋转体体积',src:''},
+{id:98,sub:'数学一',q:'e^x 的麦克劳林展开式中 x² 项的系数为',o:['1/2','1/6','1','2'],a:0,e:'e^x = 1 + x + x²/2! + x³/3! + …，故 x² 项系数为 1/2。',tag:'高数·泰勒展开',src:''},
+{id:99,sub:'数学一',q:'若 f 在 [a,b] 上连续且 f(a)·f(b) < 0，则',o:['必有唯一零点','至少存在一个零点','一定没有零点','零点一定是极值点'],a:1,e:'零点定理只保证至少存在一个 ξ 使 f(ξ)=0；唯一性还需补充单调性条件。',tag:'高数·零点定理',src:''},
+{id:100,sub:'数学一',q:'三阶行列式中，若某两行元素完全相同，则行列式的值为',o:['1','−1','0','无法确定'],a:2,e:'行列式性质：有两行（列）相同或成比例，行列式为 0。',tag:'线代·行列式性质',src:''},
+{id:101,sub:'数学一',q:'交换行列式的任意两行，行列式的值',o:['不变','变为原来的一半','变号','变为平方'],a:2,e:'互换两行（列）行列式变号，这是行列式的基本性质之一。',tag:'线代·行列式性质',src:''},
+{id:102,sub:'数学一',q:'设 A 为 m×n 矩阵，B 为 n×s 矩阵，则 r(AB) 与 r(A)、r(B) 的关系为',o:['r(AB) = r(A)·r(B)','r(AB) ≥ max(r(A), r(B))','r(AB) ≤ min(r(A), r(B))','r(AB) = r(A)+r(B)'],a:2,e:'矩阵乘积的秩不超过任一因子的秩，即 r(AB) ≤ min{r(A), r(B)}。',tag:'线代·矩阵的秩',src:''},
+{id:103,sub:'数学一',q:'n 个 n 维向量线性相关，等价于它们构成的行列式',o:['大于 0','小于 0','等于 0','不等于 0'],a:2,e:'方阵的列向量线性相关 ⇔ 方阵不可逆 ⇔ 行列式为 0；行列式非零则线性无关。',tag:'线代·线性相关',src:''},
+{id:104,sub:'数学一',q:'n 元齐次线性方程组 Ax = 0 有非零解的充要条件是',o:['r(A) = n','r(A) < n','r(A) = 0','A 为方阵'],a:1,e:'齐次方程组恒有零解，有非零解当且仅当系数矩阵的秩小于未知数个数，此时基础解系含 n−r 个向量。',tag:'线代·线性方程组',src:''},
+{id:105,sub:'数学一',q:'设 3 阶矩阵 A 的特征值为 1、2、3，则 A 的行列式为',o:['0','5','6','11'],a:2,e:'矩阵的行列式等于全部特征值之积，1×2×3 = 6；特征值之和等于迹。',tag:'线代·特征值性质',src:''},
+{id:106,sub:'数学一',q:'实对称矩阵一定可以',o:['相似于对角阵但特征向量不一定正交','正交相似于对角阵','化为单位阵','与任意同阶矩阵交换'],a:1,e:'实对称矩阵的特征值全为实、不同特征值的特征向量正交，故存在正交矩阵 Q 使 Q^T A Q 为对角阵。',tag:'线代·实对称矩阵',src:''},
+{id:107,sub:'数学一',q:'二次型 f = x^T A x 正定的充要条件是',o:['A 的所有元素为正','A 的各阶顺序主子式全大于 0','A 的行列式大于 0','A 的特征值有正有负'],a:1,e:'正定 ⇔ 各阶顺序主子式全 > 0 ⇔ 全部特征值 > 0 ⇔ 正惯性指数为 n。仅行列式 > 0 不够。',tag:'线代·二次型正定',src:''},
+{id:108,sub:'数学一',q:'若 A 为正交矩阵，则 A^T A 等于',o:['A','A^T','单位矩阵 E','零矩阵'],a:2,e:'正交矩阵定义为 A^T A = A A^T = E，即其列（行）向量组是规范正交基。',tag:'线代·正交矩阵',src:''},
+{id:109,sub:'数学一',q:'掷一枚均匀骰子一次，出现偶数的概率为',o:['1/6','1/3','1/2','2/3'],a:2,e:'偶数点为 2、4、6 共 3 个，样本空间 6 个等可能结果，故概率 3/6 = 1/2。',tag:'概率·古典概型',src:''},
+{id:110,sub:'数学一',q:'若 P(A) > 0，则条件概率 P(B|A) 的定义为',o:['P(AB)','P(AB)/P(A)','P(A)/P(AB)','P(A)+P(B)−P(AB)'],a:1,e:'条件概率把样本空间缩减到 A 内，P(B|A) = P(AB)/P(A)。由此可得乘法公式 P(AB)=P(A)P(B|A)。',tag:'概率·条件概率',src:''},
+{id:111,sub:'数学一',q:'全概率公式 P(B) = Σ P(Aᵢ)P(B|Aᵢ) 成立的前提是',o:['Aᵢ 两两互斥且并集为全集','Aᵢ 相互独立','Aᵢ 概率相等','B 与 Aᵢ 独立'],a:0,e:'全概率公式要求 {Aᵢ} 构成完备事件组（互斥且并为全集），这样才把 B 按原因分解。',tag:'概率·全概率公式',src:''},
+{id:112,sub:'数学一',q:'事件 A 与 B 相互独立的充要条件是',o:['A、B 互斥','P(AB) = P(A)P(B)','P(A|B) = P(A|B̄)','A、B 不能同时发生'],a:1,e:'独立与互斥是两回事：独立指 P(AB)=P(A)P(B)；互斥指 P(AB)=0，此时除零概率外反而说明二者相关。',tag:'概率·独立性',src:''},
+{id:113,sub:'数学一',q:'设 E(X) = 2，则 E(3X + 1) 等于',o:['6','7','8','3'],a:1,e:'期望具有线性性：E(aX+b) = aE(X)+b = 3×2+1 = 7。',tag:'概率·数学期望',src:''},
+{id:114,sub:'数学一',q:'设 D(X) = 4，则 D(2X − 1) 等于',o:['4','8','16','15'],a:2,e:'方差的性质：D(aX+b) = a²D(X)，常数项不影响方差，故为 4×4 = 16。',tag:'概率·方差',src:''},
+{id:115,sub:'数学一',q:'设 X ~ N(μ, σ²)，则 (X−μ)/σ 服从',o:['N(0,1)','N(μ,σ²)','χ²(1)','t(1)'],a:0,e:'标准化后服从标准正态分布 N(0,1)，这是查表与计算概率的基础。',tag:'概率·正态分布',src:''},
+{id:116,sub:'数学一',q:'若 X 服从参数为 λ 的泊松分布，则 E(X) 与 D(X) 分别为',o:['λ，λ²','λ，λ','λ²，λ','1/λ，1/λ²'],a:1,e:'泊松分布的期望与方差都等于 λ，这是它最常被考的特征。',tag:'概率·泊松分布',src:''},
+{id:117,sub:'数学一',q:'若 X 与 Y 相互独立，则 Cov(X, Y) 等于',o:['1','D(X)·D(Y)','0','E(X)E(Y)'],a:2,e:'独立 ⇒ 不相关 ⇒ 协方差为 0。反之不成立（不相关不一定独立，除非二维正态）。',tag:'概率·协方差',src:''},
+{id:118,sub:'数学一',q:'泊松大数定律说明，当试验次数很大时，事件发生的频率',o:['必然等于概率','依概率收敛于其概率','一定大于概率','与概率无关'],a:1,e:'大数定律说明频率依概率收敛于概率，这是用频率估计概率的理论依据；「必然等于」是错的。',tag:'概率·大数定律',src:''},
+{id:119,sub:'数学一',q:'矩估计法的基本思想是',o:['用样本矩代替总体矩建立方程求解参数','最大化似然函数','最小化残差平方和','用先验分布修正'],a:0,e:'矩估计令样本矩等于总体矩（如一阶矩等于均值），解出参数；最大似然则是让样本出现概率最大。',tag:'概率·参数估计',src:''}
+];
+const KEY = 'ky_quiz_v1';
+let store = {ans:{}, wrong:{}};
+try{ const s=JSON.parse(localStorage.getItem(KEY)||'{}'); if(s&&s.ans) store=s; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+const SUBMAP = {'数据结构':'ds','计算机组成原理':'co','操作系统':'os','计算机网络':'cn','数学一':'math'};
+const SUBNAME = {'ds':'数据结构','co':'组成原理','os':'操作系统','cn':'计算机网络','math':'数学一'};
+
+let filter='all', list=[], idx=0, answered=false;
+
+function pool(){
+  if(filter==='wrong') return DATA.filter(q=>store.wrong[q.id]);
+  if(filter==='all') return DATA.slice();
+  return DATA.filter(q=>SUBMAP[q.sub]===filter);
+}
+function build(){
+  list = pool();
+  idx = 0;
+  if(filter!=='wrong'){
+    const first = list.findIndex(q=>store.ans[q.id]===undefined);
+    idx = first<0 ? 0 : first;
+  }
+  render();
+}
+function render(){
+  const q = list[idx];
+  document.getElementById('cnt').textContent = list.length? (idx+1)+'/'+list.length : '0/0';
+  if(!q){
+    document.getElementById('qtext').textContent = filter==='wrong' ? '错题本是空的，先去做题吧。' : '没有题目。';
+    document.getElementById('opts').innerHTML='';
+    document.getElementById('fb').className='fb';
+    document.getElementById('msub').textContent='—';
+    document.getElementById('mtag').textContent='—';
+    document.getElementById('msrc').style.display='none';
+    renderStat(); return;
+  }
+  document.getElementById('msub').textContent = q.sub;
+  document.getElementById('mtag').textContent = q.tag;
+  const ms = document.getElementById('msrc');
+  if(q.src){ ms.textContent=q.src; ms.style.display=''; } else { ms.style.display='none'; }
+  document.getElementById('qtext').textContent = q.q;
+
+  const picked = store.ans[q.id];
+  answered = picked!==undefined;
+  const box = document.getElementById('opts');
+  box.innerHTML='';
+  const letters=['A','B','C','D'];
+  q.o.forEach((t,i)=>{
+    const d=document.createElement('div');
+    d.className='opt';
+    if(answered){
+      if(i===q.a) d.classList.add('right');
+      else if(i===picked) d.classList.add('wrong');
+      else d.classList.add('dim');
+    }
+    d.innerHTML='<span class="k">'+letters[i]+'</span><span class="t"></span>';
+    d.querySelector('.t').textContent=t;
+    if(!answered) d.onclick=()=>choose(i);
+    box.appendChild(d);
+  });
+  const fb=document.getElementById('fb');
+  if(answered){
+    const ok = picked===q.a;
+    fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML='<b>'+(ok?'✅ 正确':'❌ 答错了，正确答案是 '+letters[q.a])+'</b>';
+    const p=document.createElement('div'); p.textContent=q.e; fb.appendChild(p);
+  } else { fb.className='fb'; fb.innerHTML=''; }
+  document.getElementById('btnPrev').disabled = idx===0;
+  document.getElementById('btnNext').textContent = idx===list.length-1 ? '回到第一题' : '下一题';
+  renderStat();
+}
+function choose(i){
+  const q=list[idx];
+  if(store.ans[q.id]!==undefined) return;
+  store.ans[q.id]=i;
+  if(i!==q.a){ store.wrong[q.id]=(store.wrong[q.id]||0)+1; }
+  save(); render(); renderWrong();
+}
+function renderStat(){
+  const ids=Object.keys(store.ans);
+  const total=DATA.length, done=ids.length;
+  let right=0;
+  ids.forEach(k=>{ const q=DATA.find(x=>x.id==k); if(q&&store.ans[k]===q.a) right++; });
+  const acc = done? Math.round(right/done*100):0;
+  document.getElementById('stat').innerHTML =
+    '<div><b>'+done+'</b><span>已做 / '+total+'</span></div>'+
+    '<div><b>'+right+'</b><span>答对</span></div>'+
+    '<div><b>'+acc+'%</b><span>正确率</span></div>'+
+    '<div><b>'+Object.keys(store.wrong).length+'</b><span>错题</span></div>';
+  // 分科
+  const rows=[];
+  Object.keys(SUBNAME).forEach(k=>{
+    const qs=DATA.filter(q=>SUBMAP[q.sub]===k);
+    const ds=qs.filter(q=>store.ans[q.id]!==undefined);
+    let r=0; ds.forEach(q=>{ if(store.ans[q.id]===q.a) r++; });
+    const p=ds.length? Math.round(r/ds.length*100):0;
+    rows.push('<div class="subjrow"><span class="nm">'+SUBNAME[k]+'</span>'+
+      '<span class="bw"><span class="bar"><i style="width:'+p+'%"></i></span></span>'+
+      '<span style="width:64px;text-align:right;color:#5a5a60">'+r+'/'+ds.length+'</span></div>');
+  });
+  document.getElementById('subjStats').innerHTML=rows.join('');
+}
+function renderWrong(){
+  const w=DATA.filter(q=>store.wrong[q.id]);
+  const box=document.getElementById('wrongList');
+  if(!w.length){ box.innerHTML='<div class="empty">还没有错题 🎉</div>'; return; }
+  box.innerHTML='';
+  w.forEach(q=>{
+    const d=document.createElement('div'); d.className='wrow';
+    const span=document.createElement('span'); span.className='wq'; span.textContent='['+q.sub+'] '+q.q;
+    const go=document.createElement('span'); go.className='wgo'; go.textContent='重做';
+    go.onclick=()=>{ filter='wrong'; build(); jumpTo(q.id); window.scrollTo({top:0,behavior:'smooth'}); };
+    d.appendChild(span); d.appendChild(go); box.appendChild(d);
+  });
+}
+function jumpTo(id){
+  const i=list.findIndex(q=>q.id===id);
+  if(i>=0){ idx=i; render(); }
+}
+// 顶部筛选
+function buildChips(){
+  const box=document.getElementById('chips');
+  const items=[['all','全部混合'],['ds','数据结构'],['co','组成原理'],['os','操作系统'],['cn','计算机网络'],['math','数学一']];
+  box.innerHTML='';
+  items.forEach(([k,name])=>{
+    const b=document.createElement('div');
+    b.className='chip'+(filter===k?' on':''); b.textContent=name;
+    b.onclick=()=>{ filter=k; build(); };
+    box.appendChild(b);
+  });
+  const w=document.createElement('div');
+  w.className='chip wrongbtn'; w.textContent='错题本';
+  w.onclick=()=>{ filter='wrong'; build(); document.getElementById('secWrong').style.display='block';
+                  document.getElementById('secStat').style.display='none'; renderWrong(); };
+  box.appendChild(w);
+  const s=document.createElement('div');
+  s.className='chip'; s.textContent='统计';
+  s.onclick=()=>{ document.getElementById('secStat').style.display='block';
+                  document.getElementById('secWrong').style.display='none'; renderStat(); };
+  box.appendChild(s);
+}
+document.getElementById('btnNext').onclick=()=>{ if(list.length){ idx=(idx+1)%list.length; render(); window.scrollTo({top:0,behavior:'smooth'});} };
+document.getElementById('btnPrev').onclick=()=>{ if(list.length){ idx=(idx-1+list.length)%list.length; render(); window.scrollTo({top:0,behavior:'smooth'});} };
+document.getElementById('btnReset').onclick=()=>{
+  if(confirm('清空全部答题记录和错题本？')){ store={ans:{},wrong:{}}; save(); build(); renderWrong(); }
+};
+buildChips(); build(); renderWrong(); renderStat();
+</script>
+</body>
+</html>
