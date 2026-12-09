@@ -1,0 +1,11 @@
+/* 复习引擎：手册内小按钮 + 复习页 */
+.mkmk{float:right;margin:2px 0 0 8px;padding:2px 9px;border-radius:999px;border:1px solid #cfd8e6;
+  background:#fff;color:#8794a6;font:11px/1.5 -apple-system,"PingFang SC",sans-serif;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap}
+.mkmk.s3{background:#e8f5ee;border-color:#8fd0ae;color:#1f6f52;font-weight:600}
+.mkmk.s2{background:#fff6e5;border-color:#f0c987;color:#9a6209;font-weight:600}
+.mkmk.s1{background:#fdecea;border-color:#efb1ab;color:#b3271e;font-weight:600}
+.rk-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;
+  background:rgba(28,28,30,.92);color:#fff;font:13px/1.5 -apple-system,"PingFang SC",sans-serif;
+  padding:8px 16px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .18s}
+.rk-toast.on{opacity:1}
