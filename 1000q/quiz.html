@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>张宇1000题 · 刷题模式</title>
+<link rel="stylesheet" href="../assets/katex.min.css?v=3">
+<script src="../assets/katex.min.js?v=3"></script>
+<script src="../assets/mathjax-shim.js?v=3"></script>
+<style>
+:root{
+  --paper:#f6f2e9;--paper2:#fbf8f1;--ink:#26241f;--ink2:#4a463d;
+  --cinnabar:#b23a2e;--cinnabar-d:#8e2c22;--gold:#a9843f;
+  --line:#e0d8c6;--mark:#f3e6d4;--green:#3a8a5c;--green-bg:#e8f5e9;
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--paper);font-family:var(--sans);color:var(--ink);display:flex;flex-direction:column}
+
+/* 顶栏 */
+.top{flex-none;height:50px;background:rgba(246,242,233,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:10px;z-index:50}
+.brand{font-family:var(--serif);font-size:16px;font-weight:700;white-space:nowrap}
+.brand .red{color:var(--cinnabar)}
+.sep{width:1px;height:22px;background:var(--line);flex:none}
+.spacer{flex:1}
+.stat{font-size:12px;color:var(--ink2);white-space:nowrap}
+.stat b{color:var(--cinnabar)}
+.back{border:1px solid var(--line);background:var(--paper2);border-radius:6px;
+  padding:4px 10px;font-size:12px;cursor:pointer;color:var(--ink2);text-decoration:none}
+.back:hover{border-color:var(--gold)}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--paper2);border-radius:6px;
+  padding:4px 8px;font-size:13px;cursor:pointer;color:var(--ink2)}
+
+/* 主体 */
+.main{flex:1;display:flex;overflow:hidden}
+
+/* 侧栏 */
+.side{width:220px;flex:none;background:var(--paper2);border-right:1px solid var(--line);
+  overflow-y:auto;padding:8px 0}
+.side::-webkit-scrollbar{width:4px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.s-part{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700;padding:10px 14px 3px}
+.s-ch{display:flex;align-items:center;gap:5px;padding:5px 14px 5px 18px;font-size:12px;
+  color:var(--ink2);cursor:pointer;border-left:3px solid transparent;transition:.15s;line-height:1.3}
+.s-ch:hover{background:var(--mark);color:var(--ink)}
+.s-ch.active{background:var(--mark);border-left-color:var(--cinnabar);color:var(--cinnabar-d);font-weight:600}
+.s-ch .tt{flex:1}
+.s-ch .cnt{font-size:10px;color:var(--gold)}
+.ch-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line);
+  flex:none;display:flex;align-items:center;justify-content:center;font-size:9px;
+  cursor:pointer;transition:.15s;color:transparent;background:#fff}
+.ch-dot:hover{border-color:var(--green)}
+.ch-dot.done{background:var(--green);border-color:var(--green);color:#fff}
+
+/* 内容区 */
+.content{flex:1;overflow-y:auto;padding:24px 32px 80px}
+.content::-webkit-scrollbar{width:6px}
+.content::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+/* 章节标题 */
+.ch-header{margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--cinnabar)}
+.ch-header h2{font-family:var(--serif);font-size:22px;color:var(--ink);margin:0 0 4px}
+.ch-header .sub{font-size:13px;color:var(--ink2)}
+.ch-actions{display:flex;gap:8px;margin-top:8px}
+.ch-actions button{border:1px solid var(--line);background:var(--paper2);border-radius:6px;
+  padding:4px 12px;font-size:12px;cursor:pointer;color:var(--ink2)}
+.ch-actions button:hover{border-color:var(--gold)}
+.ch-actions .done-all{border-color:var(--green);color:var(--green)}
+.ch-actions .done-all:hover{background:var(--green-bg)}
+
+/* 题目卡片 */
+.q-card{background:var(--paper2);border:1px solid var(--line);border-radius:12px;
+  padding:20px 24px;margin-bottom:16px;transition:.2s}
+.q-card:hover{box-shadow:0 2px 8px rgba(60,50,30,.06)}
+.q-card.answered{border-left:3px solid var(--green)}
+.q-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.q-num{flex:none;background:var(--cinnabar);color:#fff;font-size:12px;font-weight:700;
+  padding:2px 9px;border-radius:6px;white-space:nowrap;margin-top:2px}
+.q-body{flex:1;font-size:15px;line-height:1.9;font-family:var(--serif)}
+.q-body p{margin:6px 0}
+/* 选项 */
+.q-opts{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.q-opt{padding:4px 8px;border-radius:6px;cursor:pointer;font-size:14px;transition:.15s;
+  border:1px solid transparent}
+.q-opt:hover{background:var(--mark)}
+.q-opt.selected{background:var(--mark);border-color:var(--gold)}
+.q-opt.correct{background:var(--green-bg);border-color:var(--green)}
+
+/* 答案区 */
+.ans-area{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;display:none}
+.ans-area.show{display:block}
+.ans-toggle{border:1.5px solid var(--gold);background:var(--mark);color:var(--gold);
+  border-radius:8px;padding:6px 18px;font-size:13px;font-weight:600;cursor:pointer;
+  display:block;margin:10px auto 0;transition:.2s}
+.ans-toggle:hover{background:var(--gold);color:#fff}
+.ans-content{font-size:14px;line-height:1.85;color:var(--ink);padding:10px 14px;
+  background:rgba(246,242,233,.5);border-radius:8px;margin-top:8px}
+.ans-content .ans-label{font-size:11px;color:var(--green);font-weight:700;margin-bottom:4px}
+
+/* 底栏 */
+.bar{flex:none;height:44px;background:rgba(246,242,233,.95);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.nav-btn{border:1px solid var(--line);background:var(--paper2);border-radius:6px;
+  padding:4px 14px;font-size:12px;cursor:pointer;color:var(--ink)}
+.nav-btn:hover{border-color:var(--gold);background:var(--mark)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.prog-txt{font-size:12px;color:var(--ink2)}
+
+@media(max-width:768px){
+  .side{position:fixed;left:-240px;top:50px;bottom:0;z-index:40;width:240px;
+    transition:left .3s;box-shadow:2px 0 12px rgba(0,0,0,.1)}
+  .side.open{left:0}
+  .menu-btn{display:block}
+  .content{padding:16px 14px 80px}
+  .q-opts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  <div class="brand">📝 <span class="red">1000题</span> · 刷题</div>
+  <div class="sep"></div>
+  <span class="stat">已做 <b id="doneN">0</b> / <b id="totalN">0</b> 题</span>
+  <div class="spacer"></div>
+  <a class="back" href="../math.html">← 手册</a>
+</div>
+
+<div class="main">
+  <div class="side" id="sidebar"></div>
+  <div class="content" id="content"></div>
+</div>
+
+<div class="bar">
+  <button class="nav-btn" id="prevCh" onclick="navCh(-1)">◀ 上一章</button>
+  <span class="prog-txt" id="progTxt">第1章</span>
+  <button class="nav-btn" id="nextCh" onclick="navCh(1)">下一章 ▶</button>
+</div>
+
+<script>
+// ===== 题目数据(占位，由提取结果填充) =====
+let DATA = [];
+let doneSet = new Set();
+let curCh = 0;
+const SKEY = 'ky1000_quiz_done_v3';
+const SELKEY = 'ky1000_selections_v3';
+let selections = {};
+
+function loadState(){
+  try{doneSet=new Set(JSON.parse(localStorage.getItem(SKEY)||'[]'));}catch(e){doneSet=new Set();}
+  try{selections=JSON.parse(localStorage.getItem(SELKEY)||'{}');}catch(e){selections={};}
+}
+function saveState(){
+  localStorage.setItem(SKEY,JSON.stringify([...doneSet]));
+  localStorage.setItem(SELKEY,JSON.stringify(selections));
+}
+
+function renderSidebar(){
+  const sb=document.getElementById('sidebar');
+  let h='',lastPart='';
+  DATA.forEach((ch,i)=>{
+    if(ch.part!==lastPart){h+=`<div class="s-part">${ch.part}</div>`;lastPart=ch.part;}
+    const qs=ch.questions.length;
+    const done=ch.questions.filter(q=>doneSet.has(q.id)).length;
+    const isAct=i===curCh;
+    h+=`<div class="s-ch${isAct?' active':''}" onclick="goCh(${i})">
+      <span class="ch-dot${done===qs&&qs>0?' done':''}" onclick="event.stopPropagation();toggleAllDone(${i})">✓</span>
+      <span class="tt">${ch.title}</span>
+      <span class="cnt">${done}/${qs}</span>
+    </div>`;
+  });
+  sb.innerHTML=h;
+  document.getElementById('doneN').textContent=doneSet.size;
+  let total=0;DATA.forEach(c=>total+=c.questions.length);
+  document.getElementById('totalN').textContent=total;
+}
+
+function renderContent(){
+  const el=document.getElementById('content');
+  const ch=DATA[curCh];
+  if(!ch){el.innerHTML='<p>加载中...</p>';return;}
+  
+  let h=`<div class="ch-header">
+    <h2>${ch.title}</h2>
+    <div class="sub">${ch.part} · 共${ch.questions.length}题</div>
+    <div class="ch-actions">
+      <button class="done-all" onclick="toggleAllDone(${curCh})">✓ 全部标记做完</button>
+      <button onclick="showAllAns()">📖 显示全部答案</button>
+      <button onclick="hideAllAns()">🔒 隐藏全部答案</button>
+    </div>
+  </div>`;
+  
+  ch.questions.forEach((q,qi)=>{
+    const isDone=doneSet.has(q.id);
+    const sel=selections[q.id]||'';
+    h+=`<div class="q-card${isDone?' answered':''}" id="qcard-${qi}">
+      <div class="q-top">
+        <span class="q-num">${q.num||'题'+(qi+1)}</span>
+        <div class="q-body">${renderQText(q.text)}</div>
+      </div>`;
+    
+    // 选项
+    if(q.options&&q.options.length){
+      h+='<div class="q-opts">';
+      q.options.forEach((opt,oi)=>{
+        const label='ABCD'[oi];
+        const isSel=sel===label;
+        h+=`<div class="q-opt${isSel?' selected':''}" onclick="selectOpt('${q.id}','${label}',${qi})">${label}. ${opt}</div>`;
+      });
+      h+='</div>';
+    }
+    
+    // 答案区
+    h+=`<button class="ans-toggle" onclick="toggleAns(${qi})">📖 显示解析</button>
+      <div class="ans-area" id="ans-${qi}">
+        <div class="ans-content">
+          <div class="ans-label">解析</div>
+          ${q.answer?renderQText(q.answer):'<em>暂无解析文字，请查看解析册对应页面</em>'}
+        </div>
+      </div>`;
+    
+    // 单题完成按钮
+    h+=`<div style="text-align:right;margin-top:8px">
+      <button class="nav-btn" style="font-size:11px;${isDone?'background:var(--green);color:#fff;border-color:var(--green)':''}" 
+        onclick="toggleOne('${q.id}',${qi})">${isDone?'✓ 已做':'标记做完'}</button>
+    </div></div>`;
+  });
+  
+  el.innerHTML=h;
+  el.scrollTop=0;
+  
+  // MathJax渲染
+  if(window.MathJax&&MathJax.typesetPromise){
+    MathJax.typesetPromise().catch(()=>{});
+  }
+  
+  document.getElementById('progTxt').textContent=`${ch.part} · ${ch.title}`;
+  document.getElementById('prevCh').disabled=curCh<=0;
+  document.getElementById('nextCh').disabled=curCh>=DATA.length-1;
+}
+
+function renderQText(t){
+  if(!t)return'';
+  // 保留LaTeX，转换换行
+  // 只把「换行标记」的 \n 转 <br>，避免把 \neq、\nu、\nabla 这类命令拆坏
+  return t.replace(/\\n(?![A-Za-z])/g,'<br>').replace(/\n/g,'<br>');
+}
+
+function selectOpt(qid,label,qi){
+  selections[qid]=label;
+  saveState();
+  // 更新UI
+  const card=document.getElementById('qcard-'+qi);
+  if(!card)return;
+  card.querySelectorAll('.q-opt').forEach(el=>{
+    el.classList.remove('selected','correct');
+    if(el.textContent.trim().startsWith(label+'.')){
+      el.classList.add('selected');
+    }
+  });
+}
+
+function toggleAns(qi){
+  const el=document.getElementById('ans-'+qi);
+  if(!el)return;
+  el.classList.toggle('show');
+  if(el.classList.contains('show')&&window.MathJax&&MathJax.typesetPromise){
+    MathJax.typesetPromise([el]).catch(()=>{});
+  }
+}
+
+function showAllAns(){
+  DATA[curCh].questions.forEach((_,qi)=>{
+    const el=document.getElementById('ans-'+qi);
+    if(el)el.classList.add('show');
+  });
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise().catch(()=>{});}
+}
+function hideAllAns(){
+  DATA[curCh].questions.forEach((_,qi)=>{
+    const el=document.getElementById('ans-'+qi);
+    if(el)el.classList.remove('show');
+  });
+}
+
+function toggleOne(qid,qi){
+  if(doneSet.has(qid)){doneSet.delete(qid);}else{doneSet.add(qid);}
+  saveState();
+  renderSidebar();
+  // 更新卡片
+  const card=document.getElementById('qcard-'+qi);
+  if(card){
+    const isDone=doneSet.has(qid);
+    card.classList.toggle('answered',isDone);
+    const btn=card.querySelector('button[onclick*="toggleOne"]');
+    if(btn){
+      btn.textContent=isDone?'✓ 已做':'标记做完';
+      btn.style.background=isDone?'var(--green)':'';
+      btn.style.color=isDone?'#fff':'';
+      btn.style.borderColor=isDone?'var(--green)':'';
+    }
+  }
+}
+
+function toggleAllDone(chIdx){
+  const ch=DATA[chIdx];
+  const allDone=ch.questions.every(q=>doneSet.has(q.id));
+  ch.questions.forEach(q=>{
+    if(allDone){doneSet.delete(q.id);}else{doneSet.add(q.id);}
+  });
+  saveState();
+  renderSidebar();
+  if(chIdx===curCh)renderContent();
+}
+
+function goCh(i){
+  curCh=i;
+  renderSidebar();
+  renderContent();
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function navCh(d){
+  const n=curCh+d;
+  if(n>=0&&n<DATA.length)goCh(n);
+}
+
+// 键盘
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowLeft')navCh(-1);
+  if(e.key==='ArrowRight')navCh(1);
+});
+
+// 加载数据
+loadState();
+
+// 尝试加载提取的题目数据
+async function loadData(){
+  try{
+    // 尝试从JSON文件加载
+    const resp=await fetch('questions.json');
+    if(resp.ok){
+      DATA=await resp.json();
+      renderSidebar();
+      renderContent();
+      return;
+    }
+  }catch(e){}
+  
+  // 如果没有JSON数据，显示提示
+  document.getElementById('content').innerHTML=`
+    <div style="text-align:center;padding:60px 20px;color:var(--ink2)">
+      <div style="font-size:48px;margin-bottom:16px">📝</div>
+      <h2 style="font-family:var(--serif);color:var(--ink);margin-bottom:8px">题目数据加载中</h2>
+      <p>正在从PDF中提取题目文字，请稍候...</p>
+      <p style="font-size:13px;margin-top:12px">你也可以使用<a href="viewer.html" style="color:var(--cinnabar)">图片版刷题</a>先开始做题</p>
+    </div>`;
+}
+
+loadData();
+</script>
+</body>
+</html>
