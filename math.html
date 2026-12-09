@@ -367,6 +367,26 @@ window.MathJax={
   svg:{fontCache:'global'},startup:{typeset:false}};
 </script>
 <script src="vendor/tex-svg.js" async></script>
+
+<style id="layout-opt-28">
+/* 28 考研布局优化：只新增，不改原有样式规则 */
+.readbar{position:fixed;top:0;left:0;height:3px;width:0;background:#b3271e;z-index:9999;transition:width .12s linear}
+.tbl-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin:12px 0;
+  border-radius:8px;border:1px solid rgba(0,0,0,.06)}
+.tbl-scroll>table{margin:0!important;min-width:100%}
+.totop{position:fixed;right:14px;bottom:20px;width:42px;height:42px;border-radius:50%;
+  background:#1c1c1e;color:#fff;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;font-size:18px;opacity:.82;z-index:900;
+  box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.fm{max-width:100%}
+.fm math{max-width:100%}
+@media(max-width:768px){
+  .toc-link{padding-top:9px!important;padding-bottom:9px!important}
+  .ch-title{line-height:1.35}
+  .sec{line-height:1.45}
+  .tbl-scroll{margin:10px -4px}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -2160,5 +2180,53 @@ qzLoadData();
 })();
 </script>
 
+
+<script id="layout-opt-js">
+(function(){
+  function boot(){
+    // 1) 表格一律包进横向滚动容器
+    document.querySelectorAll('table').forEach(function(t){
+      var p=t.parentElement;
+      if(p && p.classList.contains('tbl-scroll')) return;
+      if(p && (p.tagName==='TD'||p.tagName==='TH')) return;
+      var w=document.createElement('div'); w.className='tbl-scroll';
+      p.insertBefore(w,t); w.appendChild(t);
+    });
+    // 2) 阅读进度条
+    var bar=document.createElement('div'); bar.className='readbar'; document.body.appendChild(bar);
+    function onScroll(){
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      bar.style.width=(h>0? (window.scrollY/h*100):0)+'%';
+    }
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    // 3) 回到顶部
+    var top=document.createElement('a'); top.href='#'; top.className='totop'; top.textContent='↑';
+    top.onclick=function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});};
+    document.body.appendChild(top);
+    // 4) 目录当前章节高亮
+    var links=[].slice.call(document.querySelectorAll('.toc-link'));
+    var map={};
+    links.forEach(function(l){
+      var id=(l.getAttribute('href')||'').replace('#','');
+      var el=id&&document.getElementById(id);
+      if(el) map[id]=l;
+    });
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){
+            links.forEach(function(l){l.style.background='';l.style.color='';});
+            var l=map[e.target.id];
+            if(l){l.style.background='rgba(179,39,30,.13)';l.style.color='#b3271e';}
+          }
+        });
+      },{rootMargin:'-40% 0px -55% 0px'});
+      Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
