@@ -1,0 +1,150 @@
+/* ============ 液态玻璃主题 · 28考研 ============ */
+:root{
+  --gl-panel:rgba(255,255,255,.62);
+  --gl-panel-2:rgba(255,255,255,.46);
+  --gl-panel-solid:#fbfcfe;
+  --gl-line:rgba(255,255,255,.85);
+  --gl-line-2:rgba(19,42,74,.10);
+  --gl-ink:#1c1c1e;
+  --gl-ink2:#54606f;
+  --gl-shadow:0 12px 32px rgba(24,44,80,.10), 0 2px 6px rgba(24,44,80,.05);
+  --gl-shadow-sm:0 6px 18px rgba(24,44,80,.08);
+  --gl-blur:saturate(180%) blur(20px);
+  --gl-accent:#1a4f8a;
+  --gl-radius:18px;
+}
+html{-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+body{
+  background:
+    radial-gradient(1100px 620px at 6% -10%, #dbe9ff 0%, rgba(219,233,255,0) 62%),
+    radial-gradient(900px 520px at 102% -4%, #f1e4ff 0%, rgba(241,228,255,0) 58%),
+    radial-gradient(1000px 720px at 46% 104%, #fff1dd 0%, rgba(255,241,221,0) 60%),
+    linear-gradient(180deg,#f7f9fd 0%,#f2f5fa 52%,#f6f4f1 100%);
+  background-attachment:fixed;
+  overflow-wrap:break-word;
+}
+
+/* ---------- 面板：玻璃质感 ---------- */
+.card,.chbox,.pbox,.chapter,.section,.zt-block,.mzt-block,
+.ex-wrap,.ex-card,.know-links-section,.quiz-card,
+.plan-box,.time-box,.tip-box,.info-box,.error-point,.key-point{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.40));
+  background-color:var(--gl-panel);
+  border:1px solid var(--gl-line);
+  box-shadow:var(--gl-shadow);
+  border-radius:var(--gl-radius);
+  box-shadow:var(--gl-shadow), inset 0 1px 0 rgba(255,255,255,.9);
+}
+/* 章节容器：原站是米色实底，盖住了背景，改成半透明玻璃 */
+section.ch,section.chapter,.chapter{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.52))!important;
+  background-color:rgba(255,255,255,.62)!important;
+  border:1px solid var(--gl-line)!important;
+  border-radius:22px!important;
+  box-shadow:var(--gl-shadow), inset 0 1px 0 rgba(255,255,255,.95)!important;
+  margin:14px 0!important;
+  padding:14px 14px 18px!important;
+}
+/* 顶栏 / 目录 / 导航：真正的玻璃（少量元素才用重度模糊） */
+.head,.topbar,.navbar,.site-head,.hhead,.tabs,.toc,.sidebar,
+#sidebar,#menuBtn,.rtabs,.rtop{
+  background:rgba(255,255,255,.58);
+  -webkit-backdrop-filter:var(--gl-blur);
+  backdrop-filter:var(--gl-blur);
+  border-color:var(--gl-line);
+}
+#menuBtn,.qnav button,.btn,.crumb-btn,.tag,.badge{
+  border-radius:999px;
+}
+button,.btn,input,select,textarea,summary{
+  border-radius:12px;
+}
+input,select,textarea{
+  background:rgba(255,255,255,.65);
+  border:1px solid var(--gl-line-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+details.zq-s,.zq,table,.tbwrap{
+  border-radius:14px;
+}
+details.zq-s>summary{
+  background:rgba(255,255,255,.55);
+  border:1px solid var(--gl-line-2);
+  padding:7px 12px;
+}
+table{background:rgba(255,255,255,.5);border-collapse:separate;border-spacing:0}
+th{background:rgba(236,242,251,.75)}
+img{border-radius:10px}
+
+/* ---------- 修正：原站把 .k 当装饰圆（宽高 100%），和选项字母类名冲突 ---------- */
+.zq-o .k,.zq-o>li>.k,.zq .k,.mzt-block .k,.solbody .k{
+  position:static!important;width:auto!important;height:auto!important;
+  background:none!important;left:auto!important;right:auto!important;
+  top:auto!important;transform:none!important;display:inline-block!important;
+}
+/* 原站全局 .n 是绝对定位的大圆，和「N 题」徽标冲突 */
+.mzt-h .mzt-n,.mzt-h .mzt-hot,.mzt-block .mzt-more,
+.mzt-h .n,.mzt-h .hot{
+  position:static!important;width:auto!important;height:auto!important;
+  display:inline-block!important;transform:none!important;
+}
+/* 答案行：flex 不换行会把整页撑宽 */
+.solans{flex-wrap:wrap!important}
+.solans .ans{min-width:0!important;max-width:100%!important}
+
+/* ---------- 宽度锁定：整页只能上下滚 ---------- */
+*{min-width:0}
+.zq-o{grid-template-columns:minmax(0,1fr)!important}
+.zq-o li{min-width:0!important;flex-wrap:nowrap!important;align-items:flex-start!important}
+.zq-o li>span{min-width:0!important}
+.zq-o li>span:last-child{flex:1 1 auto!important;min-width:0!important}
+.zq-o li p{margin:0!important;line-height:1.62}
+.zq-o li span.k,.zq-o li b{flex:0 0 auto}
+.zq-q,.solbody,.zq-s,.ex-body,.ex-q,.ex-ans,.mzt-more,
+.zt-block,.mzt-block,.tip-box,.info-box,.error-point,.key-point{
+  min-width:0!important;
+}
+pre{overflow-x:auto;max-width:100%}
+code{overflow-wrap:anywhere}
+table{max-width:100%}
+img,svg{max-width:100%;height:auto}
+math{max-width:100%}
+@media (max-width:760px){
+  .ex-sols,.ex-grid,.grid2,.cols2{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* ---------- 深色 ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --gl-panel:rgba(30,36,46,.66);
+    --gl-panel-2:rgba(30,36,46,.5);
+    --gl-line:rgba(255,255,255,.10);
+    --gl-line-2:rgba(255,255,255,.12);
+    --gl-shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+  body{
+    background:
+      radial-gradient(1000px 560px at 8% -8%, #17283f 0%, rgba(23,40,63,0) 60%),
+      radial-gradient(880px 520px at 100% 0%, #2a2036 0%, rgba(42,32,54,0) 58%),
+      linear-gradient(180deg,#0f1319,#121821 60%,#101720);
+    background-attachment:fixed;
+  }
+  .card,.chbox,.pbox,.chapter,.section,.zt-block,.mzt-block,.ex-wrap,.ex-card,table,th{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  }
+  details.zq-s>summary{background:rgba(255,255,255,.05)}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  body{background:#fff!important}
+  .card,.chbox,.pbox,.chapter,.section,.zt-block,.mzt-block,
+  .ex-wrap,.ex-card,table{background:#fff!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
