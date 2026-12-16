@@ -14,6 +14,7 @@ loadData().then(data => {
     const tp = TOPICS[q.tid] || {k:'',t:''};
     q.knowledge = tp.k; q.tip = tp.t;
     q.id = c.id + '-' + s.id + '-' + q.num;
+    q.why = (window.__EX_WHY || {})[q.id] || '';
   })));
 (function(){
   const state = { courseId: DATA[0].id, type: 'all', search: '', open: new Set() };
@@ -21,7 +22,7 @@ loadData().then(data => {
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const strip = (html) => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent || ''; };
   DATA.forEach(c => c.sections.forEach(s => s.questions.forEach(q => {
-    q._search = [strip(q.stem), (q.options||[]).join(' '), q.knowledge, q.tip, strip(q.answer_html)].join(' ').toLowerCase();
+    q._search = [strip(q.stem), (q.options||[]).join(' '), q.knowledge, q.tip, strip(q.answer_html), q.why || ''].join(' ').toLowerCase();
   })));
   const totalCount = DATA.reduce((n,c)=>n+c.sections.reduce((m,s)=>m+s.questions.length,0),0);
   $('#statTotal').textContent = totalCount + ' 题';
@@ -69,6 +70,7 @@ loadData().then(data => {
   function cardHTML(q, section){
     const open = state.open.has(q.id);
     const opts = (q.options && q.options.length) ? `<div class="options">${q.options.map(o => `<div class="opt">${esc(o)}</div>`).join('')}</div>` : '';
+    const why = q.why ? `<p style="margin-top:8px;padding-top:7px;border-top:1px dashed #d9d9e3"><b>解题思路：</b>${esc(q.why)}</p>` : '';
     return `<article class="q-card" data-id="${q.id}">
       <div class="q-head">
         <div class="q-tag"><span class="badge">${esc(section.label)}</span><span>第 ${q.num} 题</span></div>
@@ -78,7 +80,7 @@ loadData().then(data => {
         <div class="q-main">
           <div class="stem">${q.stem}</div>
           ${opts}
-          <div class="answer" id="ans-${q.id}" ${open ? '' : 'hidden'}>${q.answer_html}</div>
+          <div class="answer" id="ans-${q.id}" ${open ? '' : 'hidden'}>${q.answer_html}${why}</div>
         </div>
         <aside class="knowledge">
           <div class="k-label">知识点</div>
