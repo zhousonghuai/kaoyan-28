@@ -16,7 +16,8 @@
     glob: ['fill', 7],
     perm: ['judge', 5],
     sched: ['choice', 9],
-    pkg: ['judge', 7]
+    pkg: ['judge', 7],
+    code1: ['code', 1]
   };
   var orig = JSON.parse;
   JSON.parse = function(text, reviver){
