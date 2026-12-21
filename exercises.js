@@ -17,7 +17,7 @@ loadData().then(data => {
     q.why = (window.__EX_WHY || {})[q.id] || '';
   })));
 (function(){
-  const state = { courseId: DATA[0].id, type: 'all', search: '', open: new Set() };
+  const state = { courseId: DATA[0].id, type: 'all', search: '', open: new Set(), guideOpen: true };
   const $ = (s, p=document) => p.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const strip = (html) => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent || ''; };
@@ -56,6 +56,38 @@ loadData().then(data => {
     $('#typeFilters').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
       state.type = b.dataset.type; renderQuestions(); renderFilters();
     }));
+  }
+
+  function renderGuide(){
+    const c = currentCourse();
+    const G = window.__EX_GUIDE || {};
+    const g = G[c.id] || G.linux;
+    const el = $('#courseGuide');
+    if(!el) return;
+    if(!g){ el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `<div class="cg-head">
+        <div>
+          <div class="cg-title">${esc(g.title)}</div>
+          <div class="cg-sub">${esc(g.sub)}</div>
+        </div>
+        <button class="btn small" id="cgToggle" type="button">${state.guideOpen ? '收起' : '展开'}</button>
+      </div>
+      <div class="cg-body" id="cgBody" ${state.guideOpen ? '' : 'hidden'}>
+        ${g.mods.map(m => `<div class="cg-mod">
+          <h4>${esc(m.t)}</h4>
+          <div class="cg-k">知识点</div>
+          <ul>${m.k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          <div class="cg-k">解题技巧</div>
+          <ul class="cg-s">${m.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>`).join('')}
+      </div>`;
+    const btn = $('#cgToggle');
+    if(btn) btn.addEventListener('click', () => {
+      state.guideOpen = !state.guideOpen;
+      const body = $('#cgBody'); if(body) body.hidden = !state.guideOpen;
+      btn.textContent = state.guideOpen ? '收起' : '展开';
+    });
   }
 
   function filteredQuestions(){
@@ -117,7 +149,7 @@ loadData().then(data => {
     }));
   }
 
-  function renderAll(){ renderTabs(); renderFilters(); renderQuestions(); }
+  function renderAll(){ renderTabs(); renderFilters(); renderGuide(); renderQuestions(); }
 
   $('#search').addEventListener('input', (e) => { state.search = e.target.value; renderQuestions(); });
   $('#toggleAll').addEventListener('click', () => {
