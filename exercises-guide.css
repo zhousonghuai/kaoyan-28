@@ -1,0 +1,21 @@
+  /* 课程知识点与解题技巧（题目前方） */
+  .course-guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0 8px;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+  .cg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .cg-title{font-size:16px;font-weight:800;line-height:1.5}
+  .cg-sub{margin:4px 0 0;color:var(--ink2);font-size:12.5px}
+  .cg-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-top:12px}
+  .cg-mod{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfd}
+  .cg-mod h4{margin:0 0 6px;font-size:13.5px;color:var(--accent-ink)}
+  .cg-mod .cg-k{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--accent-ink);margin:6px 0 2px}
+  .cg-mod ul{margin:0 0 4px;padding-left:18px}
+  .cg-mod li{font-size:12.8px;line-height:1.65;margin:2px 0;color:var(--ink)}
+  .cg-mod ul.cg-s li{color:var(--ink2)}
+  body[data-course="ml"] .cg-mod h4,body[data-course="ml"] .cg-mod .cg-k{color:#6d28d9}
+  body[data-course="de"] .cg-mod h4,body[data-course="de"] .cg-mod .cg-k{color:#047857}
+  @media (max-width:760px){
+    .course-guide{padding:13px;border-radius:14px}
+    .cg-body{grid-template-columns:1fr}
+  }
+  @media print{
+    .course-guide{break-inside:avoid}
+  }
