@@ -13,13 +13,48 @@
       { stem: '<p>当 8421 BCD 码的奇校验码在传送十进制数 (8)<sub>10</sub>，其校验位上出现了 1 时，表明在传送过程中出现了错误。（　　）</p>', ans: '<p><b>答案：正确（√）。</b></p><p>8 的 8421 BCD 码是 1000（1 个 1，奇数）；奇校验码要求 1 的总数为奇数，所以校验位应为 0。接收时如果校验位出现 1，说明 1 的个数变偶数，校验出错，表明传送过程中出现了错误。</p>', k: '奇偶校验：奇校验使校验码中“1”的个数为奇数，偶校验使“1”的个数为偶数。8 的 8421 BCD 码 1000 已有 1 个 1（奇数），奇校验位应为 0，接收时出现 1 即表示出错。', t: '先数 8421 BCD 中 1 的个数：8 = 1000 有 1 个 1（奇数）→ 奇校验位填 0；接收为 1 说明错 → 正确。' }
     ]
   };
-  var ANALYSIS = {
-    stem: '<p>（主观题 10 分）写出如图所示逻辑电路的与-或表达式，并列出真值表。</p>' +
-      '<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" style="max-width:100%;height:auto;display:block;margin:0 auto"><rect width="900" height="430" fill="white"/><text x="35" y="158" font-family="Helvetica, Arial" font-size="22" font-weight="bold" fill="#111">A</text><text x="35" y="305" font-family="Helvetica, Arial" font-size="22" font-weight="bold" fill="#111">B</text><text x="735" y="238" font-family="Helvetica, Arial" font-size="22" font-weight="bold" fill="#111">F</text><text x="305" y="212" font-family="Helvetica, Arial" font-size="18" fill="#1d4ed8">X</text><g fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polyline points="60,150 120,150 120,200 170,200"/><polyline points="120,150 120,80 330,80 330,110 360,110"/><polyline points="60,300 120,300 120,245 170,245"/><polyline points="120,300 120,360 330,360 330,340 360,340"/><polyline points="260,222 300,222"/><polyline points="300,222 300,140 360,140"/><polyline points="300,222 300,320 360,320"/><polyline points="440,125 490,125"/><polyline points="490,125 520,125 520,215 550,215"/><polyline points="440,335 490,335"/><polyline points="490,335 520,335 520,245 550,245"/><polyline points="640,232 720,232"/><circle cx="260" cy="222" r="6"/><circle cx="440" cy="125" r="6"/><circle cx="440" cy="335" r="6"/><circle cx="640" cy="232" r="6"/></g><g fill="white" stroke="#111" stroke-width="2.6"><rect x="170" y="185" width="80" height="74" rx="4"/><rect x="360" y="88" width="80" height="74" rx="4"/><rect x="360" y="298" width="80" height="74" rx="4"/><rect x="560" y="195" width="80" height="74" rx="4"/></g><g font-family="Helvetica, Arial" font-size="30" fill="#111" text-anchor="middle"><text x="210" y="233">&amp;</text><text x="400" y="136">&amp;</text><text x="400" y="346">&amp;</text><text x="600" y="243">&amp;</text></g><g font-family="Helvetica, Arial" font-size="15" fill="#374151"><text x="200" y="280">G1</text><text x="390" y="183">G2</text><text x="390" y="393">G3</text><text x="590" y="290">G4</text></g></svg></p>',
-    ans: '<p>解：设 G1 输出 X = (AB)̅（A、B 接 G1 的两个输入端）。</p>' +
+  var SVG_CIRCUIT = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" style="max-width:100%;height:auto;display:block;margin:0 auto">' +
+    '<rect width="900" height="430" fill="white"/>' +
+    '<text x="35" y="158" font-family="Helvetica, Arial" font-size="22" font-weight="bold" fill="#111">A</text>' +
+    '<text x="35" y="305" font-family="Helvetica, Arial" font-size="22" font-weight="bold" fill="#111">B</text>' +
+    '<text x="735" y="238" font-family="Helvetica, Arial" font-size="22" font-weight="bold" fill="#111">F</text>' +
+    '<text x="305" y="212" font-family="Helvetica, Arial" font-size="18" fill="#1d4ed8">X</text>' +
+    '<g fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">' +
+    '<polyline points="60,150 120,150 120,200 170,200"/>' +
+    '<polyline points="120,150 120,80 330,80 330,110 360,110"/>' +
+    '<polyline points="60,300 120,300 120,245 170,245"/>' +
+    '<polyline points="120,300 120,360 330,360 330,340 360,340"/>' +
+    '<polyline points="260,222 300,222"/>' +
+    '<polyline points="300,222 300,140 360,140"/>' +
+    '<polyline points="300,222 300,320 360,320"/>' +
+    '<polyline points="440,125 490,125"/>' +
+    '<polyline points="490,125 520,125 520,215 550,215"/>' +
+    '<polyline points="440,335 490,335"/>' +
+    '<polyline points="490,335 520,335 520,245 550,245"/>' +
+    '<polyline points="640,232 720,232"/>' +
+    '<circle cx="260" cy="222" r="6"/>' +
+    '<circle cx="440" cy="125" r="6"/>' +
+    '<circle cx="440" cy="335" r="6"/>' +
+    '<circle cx="640" cy="232" r="6"/>' +
+    '</g>' +
+    '<g fill="white" stroke="#111" stroke-width="2.6">' +
+    '<rect x="170" y="185" width="80" height="74" rx="4"/>' +
+    '<rect x="360" y="88" width="80" height="74" rx="4"/>' +
+    '<rect x="360" y="298" width="80" height="74" rx="4"/>' +
+    '<rect x="560" y="195" width="80" height="74" rx="4"/>' +
+    '</g>' +
+    '<g font-family="Helvetica, Arial" font-size="30" fill="#111" text-anchor="middle">' +
+    '<text x="210" y="233">&amp;</text><text x="400" y="136">&amp;</text><text x="400" y="346">&amp;</text><text x="600" y="243">&amp;</text>' +
+    '</g>' +
+    '<g font-family="Helvetica, Arial" font-size="15" fill="#374151">' +
+    '<text x="200" y="280">G1</text><text x="390" y="183">G2</text><text x="390" y="393">G3</text><text x="590" y="290">G4</text>' +
+    '</g></svg>';
+  var REPLACE_ANALYSIS = {
+    stem: '<p>（主观题 10 分）写出如图所示逻辑电路的与-或表达式，并列出真值表。</p><p>' + SVG_CIRCUIT + '</p>',
+    ans: '<p>解：设 G1 输出 X。G1 的输入是 A、B，所以 X = (AB)̅。</p>' +
       '<p>G2 输入为 A 和 X，输出 (A·X)̅；G3 输入为 B 和 X，输出 (B·X)̅；</p>' +
-      '<p>G4 输入为 G2、G3 输出，故 F = ((A·X)̅ · (B·X)̅)̅ = A·X + B·X = X(A+B)。</p>' +
-      '<p>代入 X = (AB)̅ = A̅ + B̅：F = (A̅+B̅)(A+B) = AB̅ + A̅B = A⊕B。</p>' +
+      '<p>G4 输入为 G2、G3 的输出，故 F = ((A·X)̅ · (B·X)̅)̅ = A·X + B·X = X(A+B)。</p>' +
+      '<p>代入 X = (AB)̅ = A̅ + B̅：F = (A̅+B̅)(A+B) = AB̅ + A̅B。</p>' +
       '<p>所以与-或表达式：<b>F = A̅B + AB̅ = A⊕B</b>。</p>' +
       '<p>真值表：</p><pre>A B | F<br>0 0 | 0<br>0 1 | 1<br>1 0 | 1<br>1 1 | 0</pre>' +
       '<p>逻辑功能：F = A⊕B，为两输入异或电路。</p>',
@@ -46,9 +81,9 @@
       if (an) {
         for (var i = 0; i < an.questions.length; i++) {
           if (an.questions[i].stem.indexOf('写出如图所示逻辑电路的与-或表达式') >= 0) {
-            var tid = data.topics.length; data.topics.push({ k: ANALYSIS.k, t: ANALYSIS.t });
-            an.questions[i].stem = ANALYSIS.stem;
-            an.questions[i].answer_html = ANALYSIS.ans;
+            var tid = data.topics.length; data.topics.push({ k: REPLACE_ANALYSIS.k, t: REPLACE_ANALYSIS.t });
+            an.questions[i].stem = REPLACE_ANALYSIS.stem;
+            an.questions[i].answer_html = REPLACE_ANALYSIS.ans;
             an.questions[i].tid = tid;
             break;
           }
