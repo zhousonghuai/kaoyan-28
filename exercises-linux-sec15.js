@@ -1,11 +1,12 @@
-/* 操作系统：补上《操作系统.docx》第十五节「综合命令示例：创建用户 student」（补代码第 3 题） */
+/* 操作系统：补上《操作系统.docx》第十五节「综合命令示例：创建用户 student」（补代码第 3 题，格式与第 1、2 题一致） */
 (function(){
-  var NEW_STEM = '<p>补全命令（创建用户 student，按《操作系统.docx》第十五节综合命令示例）：</p>' +
-    '<pre># 要求：UID 600、GID 600、主组 student、附加组 testg、家目录 /home/student、登录 Shell /bin/bash、注释 "normal user"、过期 2018-01-01<br>' +
-    '# ① 创建用户组 student（GID 600）<br>groupadd -g 600 ________<br>' +
-    '# ② 创建附加组 testg（GID 700）<br>groupadd -g 700 ________<br>' +
-    '# ③ 创建用户 student 并设置各项属性<br>useradd ________ 600 -g 600 -G 700 -c "normal user" -s /bin/bash -d /home/student ________ -e 01/01/2018 ________</pre>';
-  var NEW_ANS = '<p>依次填：student、testg、-u、-m、student</p><p>完整命令：</p><pre>groupadd -g 600 student<br>groupadd -g 700 testg<br>useradd -u 600 -g 600 -G 700 -c "normal user" -s /bin/bash -d /home/student -m -e 01/01/2018 student</pre>' +
+  var NEW_STEM = '<p>补全命令（综合命令示例：创建用户 student 的要求如下）：</p>' +
+    '<pre># UID = 600，GID = 600，家目录 = /home/student，登录 Shell = /bin/bash<br>' +
+    '# 注释 = "normal user"，所属主组 = student，附加组 = testg，过期时间 = 2018 年 1 月 1 日<br>' +
+    'groupadd -g 600 ________<br>' +
+    'groupadd -g 700 ________<br>' +
+    'useradd ________ 600 -g 600 -G 700 -c "normal user" -s /bin/bash -d /home/student -m -e 01/01/2018 ________</pre>';
+  var NEW_ANS = '<p>依次填：student、testg、-u、student</p><p>完整命令：</p><pre>groupadd -g 600 student<br>groupadd -g 700 testg<br>useradd -u 600 -g 600 -G 700 -c "normal user" -s /bin/bash -d /home/student -m -e 01/01/2018 student</pre>' +
     '<p>各选项含义：-u 600 指定 UID；-g 600 指定所属主组（GID）；-G 700 指定附加组 testg；-c "normal user" 注释信息；-s /bin/bash 登录 Shell；-d /home/student 指定家目录；-m 若家目录不存在则创建；-e 01/01/2018 设置账号过期时间（MM/DD/YYYY）；最后的 student 是用户名。</p>' +
     '<p>注意：-g 是主组、-G 是附加组别写反；先建组 groupadd 再 useradd；用 id student 查看结果。</p>';
   var NEW_KNOW = '综合命令示例（创建用户）：groupadd -g GID 组名 创建指定 GID 的用户组；useradd -u UID -g 主组GID -G 附加组GID -c 注释 -s 登录Shell -d 家目录 -m -e 过期时间 用户名；-g 是主组、-G 是附加组；-m 自动创建家目录；-e 为账号过期时间。';
@@ -18,7 +19,14 @@
       if (c) {
         var cd = c.sections.filter(function(s){ return s.id === 'code'; })[0];
         if (cd && cd.questions && cd.questions.length >= 2) {
-          if (!cd.questions.some(function(q){ return q.stem.indexOf('创建用户 student') >= 0; })) {
+          var exist = null;
+          for (var i = 0; i < cd.questions.length; i++) {
+            if (cd.questions[i].stem.indexOf('创建用户 student') >= 0) { exist = cd.questions[i]; break; }
+          }
+          if (exist) {
+            exist.stem = NEW_STEM;
+            exist.answer_html = NEW_ANS;
+          } else {
             var tid = data.topics.length;
             data.topics.push({ k: NEW_KNOW, t: NEW_TIP });
             cd.questions.push({ num: 3, type: '补代码', stem: NEW_STEM, options: [], answer_html: NEW_ANS, tid: tid });
